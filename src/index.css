@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+html, body, #root {
+  height: 100%;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2d3748 transparent;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-thumb { background: #2d3748; border-radius: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0b0e15;
+  color: #e2e8f0;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(0);     opacity: 1; }
+  to   { transform: translateY(-100%); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+.slide-down  { animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-up    { animation: slideUp 0.4s cubic-bezier(0.7, 0, 0.84, 0) forwards; }
+.fade-in     { animation: fadeIn 0.3s ease forwards; }
+.pulse-dot   { animation: pulse-dot 1.5s ease infinite; }
+
+.sheet-cell {
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 3px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-btn {
+  background: #2b5278;
+  border: 1px solid #3d6b96;
+  color: #e8f4ff;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  width: 100%;
+}
+.tg-btn:hover {
+  background: #336699;
+  border-color: #4a88bf;
+}
+.tg-btn:active {
+  background: #1e3f5e;
+}
