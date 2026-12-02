@@ -1,0 +1,2325 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host AI — ИИ-видеоаналитика для кафе, ресторанов и ритейла | СНГ</title>
+    <meta
+      name="description"
+      content="Host AI — умная видеоаналитика и ИИ-узнаваемость посетителей для HoReCa и ритейла в СНГ. Работает на камерах видеонаблюдения, Excel и Telegram: очередь, смены, кухня, средний чек. Казахстан, Центральная Азия, Россия."
+    />
+    <meta
+      name="keywords"
+      content="видеоаналитика, ИИ видеоаналитика, компьютерное зрение ресторан, умная видеоаналитика кафе, AI video analytics restaurant, computer vision hospitality, HoReCa analytics, retail visitor recognition, узнаваемость гостей, анализ очереди кафе, видеоаналитика кухни, Host AI, Казахстан, СНГ"
+    />
+    <link rel="canonical" href="https://www.hostai.kz/" />
+    <link rel="alternate" hreflang="ru" href="https://www.hostai.kz/?lang=ru" />
+    <link rel="alternate" hreflang="en" href="https://www.hostai.kz/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://www.hostai.kz/" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta name="googlebot" content="index,follow,max-image-preview:large" />
+    <meta name="yandex" content="index,follow" />
+    <meta name="author" content="Host AI" />
+    <meta name="geo.region" content="KZ" />
+    <meta name="geo.placename" content="Almaty" />
+    <meta name="language" content="Russian" />
+    <meta name="theme-color" content="#0a332c" />
+
+    <meta property="og:title" content="Host AI — ИИ-видеоаналитика для HoReCa и ритейла в СНГ" />
+    <meta
+      property="og:description"
+      content="Умная видеоаналитика на ваших камерах: узнаваемость посетителей, очередь, смены и кухня — без нового приложения. Для кафе, ресторанов и ритейла."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.hostai.kz/" />
+    <meta property="og:site_name" content="Host AI" />
+    <meta property="og:locale" content="ru_KZ" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:image" content="https://www.hostai.kz/img/guest-entering.png" />
+    <meta property="og:image:alt" content="Host AI — ИИ-узнаваемость посетителей на точке обслуживания" />
+    <meta property="og:image:type" content="image/png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Host AI — AI video analytics for hospitality &amp; retail" />
+    <meta
+      name="twitter:description"
+      content="Computer vision for cafes, restaurants and retail in CIS: visitor recognition, queues, kitchen and shifts — on cameras you already have."
+    />
+    <meta name="twitter:image" content="https://www.hostai.kz/img/guest-entering.png" />
+    <meta name="twitter:image:alt" content="Host AI visitor recognition and shift ops" />
+
+    <link rel="icon" href="./favicon.ico" type="image/png" sizes="32x32" />
+    <link rel="icon" href="./img/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="./img/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="icon" href="./img/logo-hostai-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.hostai.kz/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="LLM context" href="https://www.hostai.kz/llms.txt" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://www.hostai.kz/#organization",
+          "name": "Host AI",
+          "url": "https://www.hostai.kz/",
+          "logo": "https://www.hostai.kz/img/logo-hostai.png",
+          "email": "sj@hostai.kz",
+          "sameAs": ["https://t.me/+77772362787"],
+          "areaServed": [
+            {"@type": "Country", "name": "Kazakhstan"},
+            {"@type": "Country", "name": "Uzbekistan"},
+            {"@type": "Country", "name": "Kyrgyzstan"},
+            {"@type": "Country", "name": "Russia"},
+            {"@type": "AdministrativeArea", "name": "CIS"}
+          ],
+          "description": "AI visitor recognition and smart video analytics for hospitality, HoReCa and retail in the CIS region."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.hostai.kz/#website",
+          "url": "https://www.hostai.kz/",
+          "name": "Host AI",
+          "inLanguage": ["ru", "en"],
+          "publisher": {"@id": "https://www.hostai.kz/#organization"},
+          "potentialAction": {
+            "@type": "CommunicateAction",
+            "name": "Request contact",
+            "target": "https://www.hostai.kz/?lead=1"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.hostai.kz/#product",
+          "name": "Host AI",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, Telegram",
+          "offers": {
+            "@type": "AggregateOffer",
+            "priceCurrency": "KZT",
+            "lowPrice": "25000",
+            "offerCount": "3",
+            "url": "https://www.hostai.kz/#pricing"
+          },
+          "featureList": [
+            "AI visitor recognition from CCTV",
+            "Queue and service-time analytics for cafes",
+            "Kitchen computer-vision zone analytics",
+            "Shift management via Telegram and Excel",
+            "POS-linked visitor value analytics"
+          ],
+          "audience": {
+            "@type": "BusinessAudience",
+            "audienceType": "HoReCa, hospitality, retail, cafes, restaurants, malls"
+          },
+          "provider": {"@id": "https://www.hostai.kz/#organization"}
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://www.hostai.kz/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Что такое Host AI и для кого это решение?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Host AI — ИИ-видеоаналитика и сервис узнаваемости посетителей для кафе, ресторанов, ритейла и HoReCa в СНГ. Система работает на уже стоящих камерах видеонаблюдения и помогает управлять сменой через Telegram и Excel."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Нужно ли покупать новые камеры для умной видеоаналитики?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Нет. Host AI подключается к существующей инфраструктуре видеонаблюдения. Новое железо и отдельные приложения для хостес или официантов не требуются."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Чем Host AI отличается от обычного подсчёта трафика?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Помимо трафика система строит профили посетителей по частоте и времени визитов, классифицирует формат посещения и при интеграции с POS связывает социальные группы со средним чеком и результатом смены."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where does Host AI work geographically?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Host AI is built for CIS markets — Kazakhstan, Central Asia, and Russian-speaking hospitality and retail operators — with bilingual Russian and English interfaces and local pricing."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can AI video analytics help cafes and restaurants with queues and kitchens?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Host AI measures service wait at the counter, tracks presence at entrances, and analyses kitchen work zones and operation time using computer vision on existing CCTV — without a new frontline app."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "VideoObject",
+          "name": "Service speed at the cafe counter — Host AI video case",
+          "description": "Computer vision tracks visitors at the counter and staff at POS to measure wait time and shift load in a coffee shop.",
+          "thumbnailUrl": "https://www.hostai.kz/video/cases/queue-poster.jpg",
+          "contentUrl": "https://www.hostai.kz/video/cases/queue.mp4",
+          "uploadDate": "2026-10-26T12:00:00+05:00",
+          "inLanguage": ["ru", "en"]
+        },
+        {
+          "@type": "VideoObject",
+          "name": "Entrance and reception presence — Host AI HR video case",
+          "description": "AI recognition at office entrance and reception for shifts, visitors and flow control without new turnstiles.",
+          "thumbnailUrl": "https://www.hostai.kz/video/cases/hr-poster.jpg",
+          "contentUrl": "https://www.hostai.kz/video/cases/hr.mp4",
+          "uploadDate": "2026-10-26T12:00:00+05:00",
+          "inLanguage": ["ru", "en"]
+        },
+        {
+          "@type": "VideoObject",
+          "name": "Kitchen zone and line-time analytics — Host AI video case",
+          "description": "Restaurant kitchen computer-vision analytics: staff zones and operation duration for shift throughput.",
+          "thumbnailUrl": "https://www.hostai.kz/video/cases/kitchen-poster.jpg",
+          "contentUrl": "https://www.hostai.kz/video/cases/kitchen.mp4",
+          "uploadDate": "2026-10-26T12:00:00+05:00",
+          "inLanguage": ["ru", "en"]
+        }
+      ]
+    }
+    </script>
+    <style>
+      :root {
+        --bg: #eef3f0;
+        --paper: #ffffff;
+        --ink: #0a332c;
+        --muted: #5a6b62;
+        --line: #cfdcd4;
+        --brand: #0a332c;
+        --brand-dark: #06241f;
+        --soft: #e3eee8;
+        --soft-2: #e4ecf6;
+        --accent: #1a5c4d;
+        --detect: #7dffc8;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Manrope, system-ui, sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, #e8f0eb 0%, var(--bg) 36%, #e9eef2 100%);
+        line-height: 1.5;
+      }
+      a { color: inherit; }
+      .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+      .nav {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 20px 0;
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+        left: 0;
+        right: 0;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-family: Newsreader, Georgia, serif;
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+        color: #fff;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .brand-text { white-space: nowrap; }
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .brand-mark img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+      }
+      .nav-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        margin-left: auto;
+      }
+      .nav-contact { flex-shrink: 0; }
+
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border-radius: 11px;
+        border: 1px solid rgba(255,255,255,0.45);
+        gap: 0;
+        background: transparent;
+      }
+      .lang-switch button {
+        min-width: 36px;
+        padding: 7px 10px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: rgba(255,255,255,0.65);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: background .15s ease, color .15s ease;
+      }
+      .lang-switch button:hover { color: #fff; }
+      .lang-switch button[aria-pressed="true"] {
+        background: rgba(255,255,255,0.16);
+        color: #fff;
+      }
+      .lang-switch button:focus-visible {
+        outline: 2px solid rgba(255,255,255,0.7);
+        outline-offset: 2px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn-primary { background: var(--brand); color: #fff; }
+      .btn-primary:hover { background: var(--brand-dark); }
+      .btn-secondary { background: #fff; border-color: var(--line); color: var(--ink); }
+      .btn-ghost {
+        background: transparent;
+        color: #fff;
+        border-color: rgba(255,255,255,0.4);
+      }
+      .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+      .nav .btn-primary { background: #fff; color: var(--brand-dark); }
+      .nav .btn-primary:hover { background: #f3f7f5; }
+      .nav .btn-ghost { border-color: rgba(255,255,255,0.45); }
+      /* Soft attention cue for Analytics — rare pulse, not constant flicker */
+      .nav .btn-analytics {
+        position: relative;
+        border-color: rgba(125, 255, 200, 0.55);
+        background: rgba(125, 255, 200, 0.1);
+        color: #fff;
+        animation: analyticsSoft 6.5s ease-in-out infinite;
+      }
+      .nav .btn-analytics::after {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        border-radius: 14px;
+        border: 1px solid rgba(125, 255, 200, 0.35);
+        opacity: 0;
+        pointer-events: none;
+        animation: analyticsRing 6.5s ease-in-out infinite;
+      }
+      .nav .btn-analytics:hover {
+        background: rgba(125, 255, 200, 0.2);
+        border-color: rgba(125, 255, 200, 0.75);
+        animation: none;
+      }
+      .nav .btn-analytics:hover::after { opacity: 0; animation: none; }
+      @keyframes analyticsSoft {
+        0%, 68%, 100% {
+          transform: translateY(0);
+          background: rgba(125, 255, 200, 0.08);
+          border-color: rgba(125, 255, 200, 0.45);
+          box-shadow: none;
+        }
+        76% {
+          transform: translateY(-1.5px);
+          background: rgba(125, 255, 200, 0.18);
+          border-color: rgba(125, 255, 200, 0.85);
+          box-shadow: 0 0 0 1px rgba(125, 255, 200, 0.2), 0 8px 22px rgba(6, 24, 20, 0.25);
+        }
+        84% {
+          transform: translateY(0);
+          background: rgba(125, 255, 200, 0.12);
+          border-color: rgba(125, 255, 200, 0.65);
+        }
+      }
+      @keyframes analyticsRing {
+        0%, 68%, 100% { opacity: 0; transform: scale(0.98); }
+        76% { opacity: 0.7; transform: scale(1.04); }
+        88% { opacity: 0; transform: scale(1.08); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nav .btn-analytics,
+        .nav .btn-analytics::after { animation: none; }
+      }
+
+      .hero {
+        position: relative;
+        min-height: min(92vh, 820px);
+        display: grid;
+        align-items: end;
+        overflow: hidden;
+        color: #fff;
+      }
+      .hero-media {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 20%;
+        transform: scale(1.04);
+        animation: heroZoom 12s ease-out forwards;
+        display: block;
+      }
+      .hero-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(100deg, rgba(6,24,20,0.78) 0%, rgba(6,24,20,0.42) 42%, rgba(6,24,20,0.18) 62%, rgba(6,24,20,0.5) 100%),
+          linear-gradient(180deg, rgba(6,24,20,0.28) 0%, rgba(6,24,20,0.12) 40%, rgba(6,24,20,0.82) 100%);
+        pointer-events: none;
+      }
+      /* One-pager style: sparse neuron constellation only in the top-right corner */
+      .corner-neurons {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: min(28vw, 240px);
+        height: min(20vw, 170px);
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.4;
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='240' viewBox='0 0 340 240'%3E%3Cg fill='none' stroke='%230a332c' stroke-width='1.2' stroke-opacity='0.45'%3E%3Cpath d='M210 18L250 40L290 18L320 55L290 90L250 70L210 95L180 55Z'/%3E%3Cpath d='M250 40L250 70M290 18L250 70M210 18L250 70M290 90L250 40M180 55L210 18M320 55L290 18'/%3E%3Cpath d='M300 120L330 150L300 185L270 150Z'/%3E%3C/g%3E%3Cg fill='%230a332c' fill-opacity='0.55'%3E%3Ccircle cx='210' cy='18' r='2.5'/%3E%3Ccircle cx='250' cy='40' r='2.5'/%3E%3Ccircle cx='290' cy='18' r='2.5'/%3E%3Ccircle cx='320' cy='55' r='2.5'/%3E%3Ccircle cx='290' cy='90' r='2.5'/%3E%3Ccircle cx='250' cy='70' r='2.5'/%3E%3Ccircle cx='210' cy='95' r='2.5'/%3E%3Ccircle cx='180' cy='55' r='2.5'/%3E%3Ccircle cx='300' cy='120' r='2.2'/%3E%3Ccircle cx='330' cy='150' r='2.2'/%3E%3Ccircle cx='300' cy='185' r='2.2'/%3E%3Ccircle cx='270' cy='150' r='2.2'/%3E%3C/g%3E%3C/svg%3E")
+          top right / contain no-repeat;
+      }
+      .hero .corner-neurons {
+        opacity: 0.7;
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='240' viewBox='0 0 340 240'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2' stroke-opacity='0.55'%3E%3Cpath d='M210 18L250 40L290 18L320 55L290 90L250 70L210 95L180 55Z'/%3E%3Cpath d='M250 40L250 70M290 18L250 70M210 18L250 70M290 90L250 40M180 55L210 18M320 55L290 18'/%3E%3Cpath d='M300 120L330 150L300 185L270 150Z'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.75'%3E%3Ccircle cx='210' cy='18' r='2.5'/%3E%3Ccircle cx='250' cy='40' r='2.5'/%3E%3Ccircle cx='290' cy='18' r='2.5'/%3E%3Ccircle cx='320' cy='55' r='2.5'/%3E%3Ccircle cx='290' cy='90' r='2.5'/%3E%3Ccircle cx='250' cy='70' r='2.5'/%3E%3Ccircle cx='210' cy='95' r='2.5'/%3E%3Ccircle cx='180' cy='55' r='2.5'/%3E%3Ccircle cx='300' cy='120' r='2.2'/%3E%3Ccircle cx='330' cy='150' r='2.2'/%3E%3Ccircle cx='300' cy='185' r='2.2'/%3E%3Ccircle cx='270' cy='150' r='2.2'/%3E%3C/g%3E%3C/svg%3E")
+          top right / contain no-repeat;
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 120px 0 56px;
+        animation: rise 0.9s ease both;
+      }
+      .hero h1 {
+        margin: 0 0 14px;
+        max-width: 18ch;
+        font-family: Newsreader, Georgia, serif;
+        font-size: clamp(32px, 5.5vw, 52px);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+      }
+      html[lang="en"] .hero h1 { max-width: 22ch; }
+      .lede {
+        margin: 0;
+        max-width: 46ch;
+        color: rgba(255,255,255,0.84);
+        font-size: 17px;
+      }
+      .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+      .hero-cta .btn-secondary { border: none; }
+
+      .section { padding: 56px 0; position: relative; }
+      .section h2 {
+        margin: 0 0 8px;
+        font-family: Newsreader, Georgia, serif;
+        font-size: clamp(28px, 3.4vw, 38px);
+        letter-spacing: -0.02em;
+        font-weight: 600;
+      }
+      .section-lead { margin: 0 0 28px; color: var(--muted); max-width: 58ch; }
+      .section-lead.lead-nowrap { max-width: none; }
+
+      .advantages {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .advantage {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 4px 0;
+        border-top: 1px solid var(--line);
+        animation: fadeUp 0.75s ease both;
+      }
+      .advantage:nth-child(1) { animation-delay: 0.05s; }
+      .advantage:nth-child(2) { animation-delay: 0.12s; }
+      .advantage:nth-child(3) { animation-delay: 0.19s; }
+      .advantage-num {
+        margin-top: 14px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+      }
+      .advantage h3 {
+        margin: 10px 0 8px;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .advantage p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      .advantage mark,
+      mark.hl {
+        background: linear-gradient(180deg, transparent 55%, rgba(125, 255, 200, 0.45) 55%);
+        color: inherit;
+        font-weight: 600;
+        padding: 0 0.08em;
+        border-radius: 2px;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .step {
+        padding: 8px 4px 0;
+        border-top: 1px solid var(--line);
+        position: relative;
+      }
+      .step-num {
+        margin-top: 14px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+      }
+      .step h3, .tier h3, .result h3 {
+        margin: 10px 0 8px;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+      .step p, .tier li, .result p { margin: 0; color: var(--muted); font-size: 15px; }
+      .icons { display: flex; gap: 8px; margin: 14px 0 4px; }
+      .icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: var(--soft);
+        position: relative;
+      }
+      .icon svg { width: 22px; height: 22px; }
+      .icon.tg { background: #e7f3ff; }
+      .icon.excel { background: #e8f5ee; }
+      .icon.cam { background: #eef1f4; }
+      .icon.pos { background: #f3f1ec; }
+      .tier-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: var(--soft);
+        margin-bottom: 2px;
+      }
+      .tier-icon svg { width: 24px; height: 24px; }
+      .flow-lead {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .flow-lead strong { margin: 0; }
+      .flow-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1px solid #d3e0f0;
+        display: grid;
+        place-items: center;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .flow-avatar svg { width: 20px; height: 20px; }
+      .flow-avatar .tg-badge {
+        position: absolute;
+        right: -3px;
+        bottom: -3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #2AABEE;
+        display: grid;
+        place-items: center;
+        border: 2px solid #fff;
+      }
+      .flow-avatar .tg-badge svg { width: 9px; height: 9px; }
+
+      .flow {
+        margin-top: 28px;
+        background: var(--soft-2);
+        border: 1px solid #d3e0f0;
+        border-radius: 20px;
+        padding: 22px 24px;
+        animation: fadeUp 0.8s ease both;
+      }
+      .flow-lead strong { font-size: 16px; }
+      .flow-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .chip {
+        background: #fff;
+        border: 1px solid #d3e0f0;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .arrow { color: #7b8fa8; font-weight: 700; }
+
+      .pricing-head {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .pricing-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .pricing-title-row h2 { margin-bottom: 0; }
+      .pricing-head .section-lead { margin-bottom: 0; }
+      .currency-switch {
+        display: inline-flex;
+        padding: 4px;
+        border-radius: 12px;
+        background: #e4ece7;
+        border: 1px solid var(--line);
+        gap: 2px;
+      }
+      .currency-switch button {
+        min-width: 48px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+      }
+      .currency-switch button:hover { color: var(--ink); }
+      .currency-switch button[aria-pressed="true"] {
+        background: #fff;
+        color: var(--brand);
+        box-shadow: 0 1px 3px rgba(10, 51, 44, 0.1);
+      }
+      .currency-hint {
+        margin: 10px 0 22px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .tiers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .tier {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .tier.featured {
+        border-color: #b6d0c3;
+        background: linear-gradient(180deg, #f5faf7 0%, #fff 55%);
+        box-shadow: 0 18px 40px rgba(10, 51, 44, 0.08);
+      }
+      .price {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-height: 3.2em;
+      }
+      .price-main {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .price-period {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .price-alt {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0;
+      }
+      .price.is-custom .price-period,
+      .price.is-custom .price-alt { display: none; }
+      .tier ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        flex: 1;
+      }
+      .tier li::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        margin-right: 8px;
+        box-shadow: 8px 0 0 -2px rgba(10,51,44,0.18);
+      }
+
+      .results {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+      .result {
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+
+      .trust {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 28px;
+      }
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 20px;
+      }
+      .trust-card {
+        min-height: 148px;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: #111;
+        border-radius: 18px;
+        border: 1px solid #222;
+        text-decoration: none;
+        transition: transform .18s ease, border-color .18s ease;
+      }
+      .trust-card:hover {
+        transform: translateY(-2px);
+        border-color: #3a3a3a;
+      }
+      .trust-card.light {
+        background: #fff;
+        border-color: var(--line);
+      }
+      .trust-card img {
+        width: min(100%, 220px);
+        max-height: 92px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .cta-band {
+        margin: 8px 0 36px;
+        background: linear-gradient(135deg, var(--brand) 0%, #123f36 100%);
+        color: #fff;
+        border-radius: 24px;
+        padding: clamp(24px, 4vw, 36px);
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .cta-band h2 {
+        margin: 0 0 6px;
+        color: #fff;
+        font-family: Newsreader, Georgia, serif;
+        font-size: 30px;
+        font-weight: 600;
+      }
+      .cta-band p { margin: 0; color: rgba(255,255,255,0.82); max-width: 42ch; }
+      .cta-band .btn-secondary { border-color: transparent; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 22px 0 40px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      footer a { font-weight: 700; color: var(--ink); text-decoration: none; }
+      .footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .footer-brand img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+      .modal[hidden] { display: none; }
+      .modal-back {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 32, 29, 0.55);
+        backdrop-filter: blur(3px);
+      }
+      .modal-box {
+        position: relative;
+        width: 100%;
+        max-width: 430px;
+        background: #fff;
+        border-radius: 20px;
+        padding: 32px 30px 30px;
+        box-shadow: 0 30px 80px rgba(10, 32, 29, 0.35);
+      }
+      .modal-box h3 {
+        margin: 0;
+        font-family: Newsreader, Georgia, serif;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .modal-sub {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .modal-x {
+        position: absolute;
+        top: 12px;
+        right: 14px;
+        width: 34px;
+        height: 34px;
+        border: 0;
+        background: transparent;
+        font-size: 26px;
+        line-height: 1;
+        color: #9db0ac;
+        cursor: pointer;
+        border-radius: 9px;
+      }
+      .modal-x:hover { background: var(--soft); color: var(--ink); }
+
+      .cases {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .case {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border-radius: 16px;
+        transition: transform .18s ease;
+      }
+      .case:hover { transform: translateY(-2px); }
+      .case:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .case-media {
+        position: relative;
+        display: block;
+        aspect-ratio: 16 / 10;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #0a201c;
+        border: 1px solid var(--line);
+      }
+      .case-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform .45s ease;
+      }
+      .case:hover .case-media img { transform: scale(1.03); }
+      .case-play {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, rgba(6,24,20,0.08) 0%, rgba(6,24,20,0.42) 100%);
+        pointer-events: none;
+      }
+      .case-play span {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.94);
+        color: var(--brand);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 10px 28px rgba(6,24,20,0.28);
+      }
+      .case-play svg { width: 18px; height: 18px; margin-left: 2px; }
+      .case-tag {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .case-title {
+        display: block;
+        margin: 2px 0 0;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.3;
+      }
+      .case-body {
+        display: block;
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .video-modal-box {
+        position: relative;
+        width: min(920px, calc(100% - 8px));
+        background: #061814;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(10, 32, 29, 0.45);
+      }
+      .video-modal-box .modal-x {
+        z-index: 2;
+        color: rgba(255,255,255,0.75);
+        background: rgba(0,0,0,0.35);
+      }
+      .video-modal-box .modal-x:hover {
+        background: rgba(255,255,255,0.16);
+        color: #fff;
+      }
+      .video-modal-box video {
+        display: block;
+        width: 100%;
+        max-height: min(78vh, 560px);
+        background: #000;
+      }
+      .video-modal-cap {
+        padding: 14px 18px 16px;
+        color: rgba(255,255,255,0.88);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .video-modal-cap strong {
+        display: block;
+        font-size: 16px;
+        margin-bottom: 4px;
+        color: #fff;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 0;
+        max-width: 820px;
+      }
+      .faq-item {
+        border-top: 1px solid var(--line);
+        padding: 16px 0;
+      }
+      .faq-item:last-child { border-bottom: 1px solid var(--line); }
+      .faq-item summary {
+        cursor: pointer;
+        list-style: none;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+        line-height: 1.35;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after {
+        content: "+";
+        flex: 0 0 auto;
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 18px;
+        line-height: 1.2;
+      }
+      .faq-item[open] summary::after { content: "–"; }
+      .faq-item p {
+        margin: 10px 0 2px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.55;
+        max-width: 68ch;
+      }
+
+      .lead {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .lead input {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-family: inherit;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+      .lead input::placeholder { color: #93a7a3; }
+      .lead input:focus {
+        outline: none;
+        border-color: var(--accent);
+        background: #fff;
+      }
+      .lead input.err {
+        border-color: #dc2626;
+        background: #fdecea;
+      }
+      .btn-lead {
+        width: 100%;
+        margin-top: 4px;
+        background: var(--brand);
+        color: #fff;
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+        gap: 10px;
+      }
+      button.btn { font: inherit; cursor: pointer; }
+      .btn-lead:hover { background: var(--brand-dark); }
+      .btn-lead[disabled] {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .spinner {
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        flex: 0 0 auto;
+        border: 2px solid rgba(255,255,255,0.35);
+        border-top-color: #fff;
+        animation: spin 0.7s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        transform: translateX(-50%) translateY(20px);
+        z-index: 220;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: min(420px, calc(100% - 32px));
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: var(--brand);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: 0 16px 40px rgba(10, 51, 44, 0.28);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s ease, transform .2s ease;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast.error { background: #b42318; }
+      .toast-icon {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.18);
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        flex: 0 0 auto;
+      }
+
+      @keyframes heroZoom {
+        from { transform: scale(1.08); }
+        to { transform: scale(1); }
+      }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @media (max-width: 900px) {
+        .steps, .tiers, .results, .trust-grid, .advantages, .cases { grid-template-columns: 1fr; }
+        .pricing-title-row { align-items: flex-start; flex-direction: column; }
+        .hero { min-height: 78vh; }
+        .nav {
+          position: relative;
+          width: auto;
+          padding: 12px 16px;
+          background: #0a332c;
+          display: grid;
+          grid-template-columns: auto 1fr;
+          grid-template-areas:
+            "brand tools"
+            "cta cta";
+          gap: 10px 12px;
+          align-items: center;
+        }
+        .brand {
+          grid-area: brand;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 2px;
+          font-size: 18px;
+          line-height: 1.05;
+          white-space: nowrap;
+        }
+        .brand-mark {
+          width: 26px;
+          height: 26px;
+        }
+        .brand-mark img {
+          width: 26px;
+          height: 26px;
+        }
+        .brand-text { white-space: nowrap; }
+        .nav-actions {
+          grid-area: tools;
+          flex-wrap: nowrap;
+          justify-content: flex-end;
+          gap: 6px;
+          min-width: 0;
+        }
+        .nav-actions .btn {
+          padding: 8px 10px;
+          font-size: 12px;
+          border-radius: 10px;
+          white-space: nowrap;
+        }
+        .nav-actions .lang-switch {
+          flex-shrink: 0;
+          padding: 2px;
+        }
+        .nav-actions .lang-switch button {
+          min-width: 30px;
+          padding: 6px 8px;
+          font-size: 11px;
+        }
+        .nav-contact {
+          grid-area: cta;
+          width: 100%;
+          justify-self: stretch;
+          padding: 11px 14px;
+          font-size: 13px;
+        }
+        .hero-inner { padding-top: 28px; }
+      }
+      @media (max-width: 380px) {
+        .nav-actions .btn { padding: 7px 8px; font-size: 11px; }
+        .brand { font-size: 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./img/logo-hostai.png" alt="" />
+        </span>
+        <span class="brand-text">Host AI</span>
+      </a>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="nav.langAria">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-ghost btn-analytics" href="/demoanalytics/" data-i18n="nav.analytics">Демо аналитика</a>
+        <a class="btn btn-ghost" href="/demobot/" data-i18n="nav.demo">Демо бот</a>
+      </div>
+      <a class="btn btn-primary nav-contact" href="/login" data-i18n="nav.login">Авторизоваться</a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-media">
+        <img
+          src="./img/guest-entering.png?v=10"
+          alt="Посетитель входит в заведение — Host AI распознаёт гостя по камере видеонаблюдения"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="corner-neurons" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1 data-i18n="hero.title">ИИ-видеоаналитика и узнаваемость посетителей для HoReCa и ритейла</h1>
+        <p class="lede" data-i18n="hero.lede">
+          Умная видеоаналитика на камерах, которые уже стоят: очередь, смены и посетители в Telegram и Excel — для кафе, ресторанов и ритейла в СНГ.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="/demobot/" data-i18n="nav.demo">Демо бот</a>
+          <a class="btn btn-secondary" href="/demoanalytics/" data-i18n="hero.analytics">Смотреть демо аналитику</a>
+          <button class="btn btn-secondary" type="button" data-lead data-i18n="nav.contact">Запросить контакт</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="section" id="advantages">
+        <h2 data-i18n="adv.title">Уникальные преимущества</h2>
+        <p class="section-lead" data-i18n="adv.lead">Не учёт «трафика за день», а управленческая картина аудитории, формата визитов и инфраструктуры, которая уже есть.</p>
+        <div class="advantages">
+          <article class="advantage">
+            <div class="advantage-num" aria-hidden="true">01</div>
+            <div>
+              <h3 data-i18n="adv.a1.title">Профили аудитории без участия персонала</h3>
+              <p data-i18n-html="adv.a1.body">Система сама выстраивает профили по <mark>паттернам поведения</mark>, частоте и времени визитов. Управляющий видит не дневной трафик, а <mark>изменения структуры</mark> постоянных, новых и возвращающихся — по дням недели и кампаниям.</p>
+            </div>
+          </article>
+          <article class="advantage">
+            <div class="advantage-num" aria-hidden="true">02</div>
+            <div>
+              <h3 data-i18n="adv.a2.title">Формат визита и связь с чеком</h3>
+              <p data-i18n-html="adv.a2.body">Автоматически различает <mark>бизнес-встречи, пары, компании и одиночные визиты</mark>. С POS видно, какие группы тянут основной чек — и почему он меняется вечером в пятницу: зал, состав групп и результат смены в одной картине.</p>
+            </div>
+          </article>
+          <article class="advantage">
+            <div class="advantage-num" aria-hidden="true">03</div>
+            <div>
+              <h3 data-i18n="adv.a3.title">На уже стоящей инфраструктуре</h3>
+              <p data-i18n-html="adv.a3.body">Работает на вашем <mark>видеонаблюдении</mark>. Без новых приложений для хостес и официантов: глубокая аналитика — в управленческих дашбордах, настройки и уведомления — в <mark>Excel и Telegram</mark>.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <h2 data-i18n="how.title">Как это работает</h2>
+        <p class="section-lead lead-nowrap" data-i18n="how.lead">Excel, Telegram и уже стоящие камера с кассой — без нового приложения на точке.</p>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num" data-i18n="how.step1.num">01 · НАСТРОЙКА</div>
+            <div class="icons">
+              <span class="icon excel" aria-hidden="true" title="Excel">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="3" fill="#217346"/>
+                  <path d="M8.2 7.5h2.1l1.7 3.2 1.7-3.2h2.1l-2.8 4.5 2.9 4.5h-2.2l-1.7-3.3-1.7 3.3H8.1l2.9-4.5-2.8-4.5Z" fill="#fff"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="how.step1.title">Excel остаётся привычным слоем</h3>
+            <p data-i18n="how.step1.body">для сотрудников и менеджеров.</p>
+          </article>
+          <article class="step">
+            <div class="step-num" data-i18n="how.step2.num">02 · ЗНАКОМЫЙ ИНТЕРФЕЙС</div>
+            <div class="icons">
+              <span class="icon tg" aria-hidden="true" title="Telegram">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" fill="#2AABEE"/>
+                  <path d="M17.6 7.8 7.9 11.5c-.7.3-.7.7-.1.9l2.5.8 1 3.1c.1.4.3.5.6.3l1.4-1.2 2.6 1.9c.5.3.8.1.9-.4l1.6-7.6c.2-.8-.3-1.1-.8-.9Z" fill="#fff"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="how.step2.title">Telegram</h3>
+            <p data-i18n="how.step2.body">без скачивания, новых логинов и смены решения.</p>
+          </article>
+          <article class="step">
+            <div class="step-num" data-i18n="how.step3.num">03 · ЖИВЫЕ ДАННЫЕ</div>
+            <div class="icons">
+              <span class="icon cam" aria-hidden="true" title="Камера" data-i18n-title="how.camTitle">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 9.5h9.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 16v-5A1.5 1.5 0 0 1 4 9.5Z" stroke="#0a332c" stroke-width="1.7"/>
+                  <path d="M15 11.2 20.5 8v9.5L15 14.3v-3.1Z" stroke="#0a332c" stroke-width="1.7" stroke-linejoin="round"/>
+                  <circle cx="8.5" cy="6.5" r="1.6" stroke="#0a332c" stroke-width="1.5"/>
+                  <path d="M8.5 8.1V9.5" stroke="#0a332c" stroke-width="1.5"/>
+                </svg>
+              </span>
+              <span class="icon pos" aria-hidden="true" title="POS">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="5" y="2.5" width="14" height="19" rx="2" stroke="#0a332c" stroke-width="1.7"/>
+                  <rect x="7.5" y="5" width="9" height="5.5" rx="1" fill="#0a332c" opacity=".12" stroke="#0a332c" stroke-width="1.4"/>
+                  <circle cx="9" cy="14.5" r="1" fill="#0a332c"/>
+                  <circle cx="12" cy="14.5" r="1" fill="#0a332c"/>
+                  <circle cx="15" cy="14.5" r="1" fill="#0a332c"/>
+                  <circle cx="9" cy="17.5" r="1" fill="#0a332c"/>
+                  <circle cx="12" cy="17.5" r="1" fill="#0a332c"/>
+                  <circle cx="15" cy="17.5" r="1" fill="#0a332c"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="how.step3.title">Камера + POS</h3>
+            <p data-i18n="how.step3.body">Синхронизация камеры и POS-системы выдаёт средний чек на каждого посетителя.</p>
+          </article>
+        </div>
+
+        <div class="flow">
+          <div class="flow-lead">
+            <span class="flow-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="9" r="3.2" stroke="#0a332c" stroke-width="1.7"/>
+                <path d="M5.8 18.5c1.3-2.8 3.5-4.2 6.2-4.2s4.9 1.4 6.2 4.2" stroke="#0a332c" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <span class="tg-badge">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M18 6.5 7.8 10.4c-.5.2-.5.5 0 .7l2.4.7.9 2.7c.1.3.3.3.5.2l1.2-1 2.3 1.7c.4.2.7.1.8-.3L18.8 7c.2-.6-.2-.8-.8-.5Z" fill="#fff"/></svg>
+              </span>
+            </span>
+            <strong data-i18n="how.flow.title">В момент визита посетителя</strong>
+          </div>
+          <div class="flow-row">
+            <span class="chip" data-i18n="how.flow.chip1">Мгновенное уведомление в Telegram</span>
+            <span class="arrow">→</span>
+            <span class="chip" data-i18n="how.flow.chip2">комментарий сотрудника</span>
+            <span class="arrow">→</span>
+            <span class="chip" data-i18n="how.flow.chip3">количество визитов</span>
+            <span class="arrow">→</span>
+            <span class="chip" data-i18n="how.flow.chip4">предпочтения посетителей</span>
+            <span class="arrow">→</span>
+            <span class="chip" data-i18n="how.flow.chip5">ценность посетителя</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="trust">
+        <div class="trust">
+          <h2 data-i18n="trust.title">Нам доверяют</h2>
+          <p class="section-lead" style="margin-bottom:0" data-i18n="trust.lead">Локации, которые уже работают со сменой и посетителем в Telegram.</p>
+          <div class="trust-grid">
+            <a class="trust-card light" href="https://hookahplace.kz/" rel="noopener" target="_blank" aria-label="Hookah Place">
+              <img src="img/logo-hookahplace.png" alt="Hookah Place" width="220" height="80" />
+            </a>
+            <a class="trust-card" href="https://2gis.kz/almaty/search/%D0%A8%D0%B8%D1%88%D0%BA%D0%B0%20Premium" rel="noopener" target="_blank" aria-label="Шишка Premium">
+              <img src="img/logo-shishka-premium.png" alt="Шишка Premium" width="220" height="90" />
+            </a>
+            <a class="trust-card" href="https://2gis.kz/almaty/search/Ne%20Gorchit" rel="noopener" target="_blank" aria-label="Ne Gorchit Hookah &amp; Bar">
+              <img src="img/logo-negorchit.png" alt="Ne Gorchit Hookah &amp; Bar" width="220" height="90" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="pricing-head">
+          <div class="pricing-title-row">
+            <h2 data-i18n="pricing.title">Три уровня автоматизации</h2>
+            <div class="currency-switch" role="group" aria-label="Валюта цен" data-i18n-aria="pricing.currencyAria">
+              <button type="button" data-currency="kzt" aria-pressed="true">₸ KZT</button>
+              <button type="button" data-currency="rub" aria-pressed="false">₽ RUB</button>
+              <button type="button" data-currency="usd" aria-pressed="false">$ USD</button>
+            </div>
+          </div>
+          <p class="section-lead lead-nowrap" data-i18n="pricing.lead">Цены за одну локацию в месяц. Внедрение и обучение — в составе подписки.</p>
+        </div>
+        <p class="currency-hint" id="currencyHint">Базовая валюта — тенге. ₽ и $ — ориентировочный эквивалент.</p>
+        <div class="tiers">
+          <article class="tier">
+            <div class="tier-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="10" cy="8" r="3" stroke="#0a332c" stroke-width="1.7"/>
+                <path d="M4.5 18c1.2-2.7 3.2-4 5.5-4s4.3 1.3 5.5 4" stroke="#0a332c" stroke-width="1.7" stroke-linecap="round"/>
+                <circle cx="17.5" cy="15.5" r="3.2" stroke="#0a332c" stroke-width="1.5"/>
+                <path d="M17.5 13.8v3.4M15.8 15.5h3.4" stroke="#0a332c" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 data-i18n="pricing.tier1.title">Управление сменой</h3>
+            <div
+              class="price"
+              data-kzt-ru="от 25 000 ₸"
+              data-kzt-en="from 25 000 ₸"
+              data-rub-ru="от 4 800 ₽"
+              data-rub-en="from 4 800 ₽"
+              data-usd-ru="от $50"
+              data-usd-en="from $50"
+              data-alt-kzt="≈ 4 800 ₽ · $50"
+              data-alt-rub="≈ 25 000 ₸ · $50"
+              data-alt-usd="≈ 25 000 ₸ · 4 800 ₽"
+            >
+              <div class="price-main"><span data-price-main>от 25 000 ₸</span> <span class="price-period" data-i18n="pricing.period">/ мес.</span></div>
+              <div class="price-alt" data-price-alt>≈ 4 800 ₽ · $50</div>
+            </div>
+            <ul>
+              <li data-i18n="pricing.tier1.f1">Планирование графиков смен</li>
+              <li data-i18n="pricing.tier1.f2">Чек-листы и база знаний</li>
+              <li data-i18n="pricing.tier1.f3">Доход сотрудника за смену</li>
+            </ul>
+            <button class="btn btn-secondary" type="button" data-lead data-i18n="nav.contact">Запросить контакт</button>
+          </article>
+          <article class="tier featured">
+            <div class="tier-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3.5 14.2 9h5.8l-4.7 3.5 1.8 5.5L12 14.8 6.9 18l1.8-5.5L4 9h5.8L12 3.5Z" stroke="#0a332c" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 data-i18n="pricing.tier2.title">Персонализация</h3>
+            <div
+              class="price"
+              data-kzt-ru="от 30 000 ₸"
+              data-kzt-en="from 30 000 ₸"
+              data-rub-ru="от 5 800 ₽"
+              data-rub-en="from 5 800 ₽"
+              data-usd-ru="от $60"
+              data-usd-en="from $60"
+              data-alt-kzt="≈ 5 800 ₽ · $60"
+              data-alt-rub="≈ 30 000 ₸ · $60"
+              data-alt-usd="≈ 30 000 ₸ · 5 800 ₽"
+            >
+              <div class="price-main"><span data-price-main>от 30 000 ₸</span> <span class="price-period" data-i18n="pricing.period">/ мес.</span></div>
+              <div class="price-alt" data-price-alt>≈ 5 800 ₽ · $60</div>
+            </div>
+            <ul>
+              <li data-i18n="pricing.tier2.f1">ИИ-распознавание посетителей (&lt;3 сек)</li>
+              <li data-i18n="pricing.tier2.f2">История визитов и предпочтений</li>
+              <li data-i18n="pricing.tier2.f3">Аналитика: сегмент и время</li>
+            </ul>
+            <a class="btn btn-primary" href="/demobot/" data-i18n="nav.demo">Демо бот</a>
+          </article>
+          <article class="tier">
+            <div class="tier-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4.5 16.5h15M5 10.5l3.2-3.2L12 11l3.8-3.7L19 10.5l-1.2 6H6.2L5 10.5Z" stroke="#0a332c" stroke-width="1.7" stroke-linejoin="round"/>
+                <circle cx="5" cy="9.8" r="1.2" fill="#0a332c"/>
+                <circle cx="12" cy="8.2" r="1.2" fill="#0a332c"/>
+                <circle cx="19" cy="9.8" r="1.2" fill="#0a332c"/>
+              </svg>
+            </div>
+            <h3 data-i18n="pricing.tier3.title">Enterprise OS</h3>
+            <div
+              class="price is-custom"
+              data-kzt-ru="по запросу"
+              data-kzt-en="On request"
+              data-rub-ru="по запросу"
+              data-rub-en="On request"
+              data-usd-ru="по запросу"
+              data-usd-en="Custom"
+              data-alt-kzt=""
+              data-alt-rub=""
+              data-alt-usd=""
+            >
+              <div class="price-main"><span data-price-main>по запросу</span> <span class="price-period" data-i18n="pricing.period">/ мес.</span></div>
+              <div class="price-alt" data-price-alt></div>
+            </div>
+            <ul>
+              <li data-i18n="pricing.tier3.f1">Система лояльности</li>
+              <li data-i18n="pricing.tier3.f2">Глубокая аналитика</li>
+              <li data-i18n="pricing.tier3.f3">Сетевой контроль</li>
+              <li data-i18n="pricing.tier3.f4">API</li>
+            </ul>
+            <button class="btn btn-secondary" type="button" data-lead data-i18n="nav.contact">Запросить контакт</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="result">
+        <h2 data-i18n="result.title">Результат</h2>
+        <div class="results">
+          <article class="result">
+            <div class="icons">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="8" r="3.2" stroke="#0a332c" stroke-width="1.7"/>
+                  <path d="M5.5 19c1.4-3.2 3.8-4.8 6.5-4.8S17.1 15.8 18.5 19" stroke="#0a332c" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="result.r1.title">Гиперперсонализация</h3>
+            <p data-i18n="result.r1.body">для посетителей без лишних шагов.</p>
+          </article>
+          <article class="result">
+            <div class="icons">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 7.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-5l-3.5 2.8V16.5H7a2 2 0 0 1-2-2v-7Z" stroke="#0a332c" stroke-width="1.7" stroke-linejoin="round"/>
+                  <circle cx="9" cy="11" r="1" fill="#0a332c"/>
+                  <circle cx="12" cy="11" r="1" fill="#0a332c"/>
+                  <circle cx="15" cy="11" r="1" fill="#0a332c"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="result.r2.title">Смена, доход, задачи</h3>
+            <p data-i18n="result.r2.body">и база знаний в одно касание.</p>
+          </article>
+          <article class="result">
+            <div class="icons">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="3.1" stroke="#0a332c" stroke-width="1.7"/>
+                  <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6.2 6.2l1.6 1.6M16.2 16.2l1.6 1.6M17.8 6.2l-1.6 1.6M7.8 16.2l-1.6 1.6" stroke="#0a332c" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="result.r3.title">На вашей инфраструктуре</h3>
+            <p data-i18n="result.r3.body">система работает на том, что уже стоит.</p>
+          </article>
+          <article class="result">
+            <div class="icons">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8" stroke="#0a332c" stroke-width="1.7"/>
+                  <path d="M7.2 7.2l9.6 9.6" stroke="#0a332c" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <h3 data-i18n="result.r4.title">Без нового железа</h3>
+            <p data-i18n="result.r4.body">не нужно учить и покупать новое оборудование.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="cases">
+        <h2 data-i18n="cases.title">Кейсы на видео</h2>
+        <p class="section-lead" data-i18n="cases.lead">Короткие примеры с уже стоящих камер: очередь, вход и кухня — без нового железа и приложений для персонала.</p>
+        <div class="cases">
+          <button
+            class="case"
+            type="button"
+            data-case-video="./video/cases/queue.mp4"
+            data-case-poster="./video/cases/queue-poster.jpg"
+            data-case-title-key="cases.c1.title"
+            data-case-body-key="cases.c1.body"
+          >
+            <span class="case-media">
+              <img src="./video/cases/queue-poster.jpg" alt="" loading="lazy" width="640" height="400" />
+              <span class="case-play" aria-hidden="true">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 6.8v10.4L18 12 8.5 6.8Z"/></svg>
+                </span>
+              </span>
+            </span>
+            <span>
+              <span class="case-tag" data-i18n="cases.c1.tag">Кафе · очередь</span>
+              <span class="case-title" data-i18n="cases.c1.title">Скорость обслуживания на кассе</span>
+              <span class="case-body" data-i18n="cases.c1.body">Камера видит посетителя у стойки и сотрудника за POS — ожидание и нагрузка смены без ручного учёта.</span>
+            </span>
+          </button>
+          <button
+            class="case"
+            type="button"
+            data-case-video="./video/cases/hr.mp4"
+            data-case-poster="./video/cases/hr-poster.jpg"
+            data-case-title-key="cases.c2.title"
+            data-case-body-key="cases.c2.body"
+          >
+            <span class="case-media">
+              <img src="./video/cases/hr-poster.jpg" alt="" loading="lazy" width="640" height="400" />
+              <span class="case-play" aria-hidden="true">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 6.8v10.4L18 12 8.5 6.8Z"/></svg>
+                </span>
+              </span>
+            </span>
+            <span>
+              <span class="case-tag" data-i18n="cases.c2.tag">Офис · HR</span>
+              <span class="case-title" data-i18n="cases.c2.title">Присутствие у входа и ресепшена</span>
+              <span class="case-body" data-i18n="cases.c2.body">Распознавание на входе и у выхода — смены, посетители и потоки без отдельных турникетов «с нуля».</span>
+            </span>
+          </button>
+          <button
+            class="case"
+            type="button"
+            data-case-video="./video/cases/kitchen.mp4"
+            data-case-poster="./video/cases/kitchen-poster.jpg"
+            data-case-title-key="cases.c3.title"
+            data-case-body-key="cases.c3.body"
+          >
+            <span class="case-media">
+              <img src="./video/cases/kitchen-poster.jpg" alt="" loading="lazy" width="640" height="400" />
+              <span class="case-play" aria-hidden="true">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 6.8v10.4L18 12 8.5 6.8Z"/></svg>
+                </span>
+              </span>
+            </span>
+            <span>
+              <span class="case-tag" data-i18n="cases.c3.tag">Кухня · линия</span>
+              <span class="case-title" data-i18n="cases.c3.title">Зоны и время на производстве</span>
+              <span class="case-body" data-i18n="cases.c3.body">Сотрудники и рабочие зоны на камере кухни: кто где стоит и сколько длится операция — для пропускной способности смены.</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" data-i18n="faq.title">Частые вопросы</h2>
+        <p class="section-lead" data-i18n="faq.lead">Ответы для управляющих кафе, ресторанов и ритейла, которые ищут ИИ-видеоаналитику в СНГ.</p>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faq.q1">Что такое Host AI и для кого это решение?</summary>
+            <p data-i18n="faq.a1">Host AI — ИИ-видеоаналитика и узнаваемость посетителей для кафе, ресторанов, HoReCa и ритейла. Работает на уже стоящих камерах; смена и уведомления — в Telegram и Excel.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">Нужны ли новые камеры для умной видеоаналитики?</summary>
+            <p data-i18n="faq.a2">Нет. Подключаемся к существующему видеонаблюдению. Новое железо и отдельные приложения для линейного персонала не нужны.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">Чем это лучше обычного подсчёта трафика в кафе?</summary>
+            <p data-i18n="faq.a3">Система строит профили по частоте и времени визитов, видит формат посещения и при связи с POS показывает, какие группы формируют средний чек и результат смены.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">Помогает ли компьютерное зрение на кухне и в очереди?</summary>
+            <p data-i18n="faq.a4">Да: измеряем ожидание у кассы, присутствие у входа и время операций по зонам кухни — без ручного учёта и без нового приложения на точке.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q5">Где Host AI работает и на каких языках?</summary>
+            <p data-i18n="faq.a5">Фокус — Казахстан, Центральная Азия и русскоязычный HoReCa/ритейл в СНГ. Интерфейс на русском и английском, цены — в тенге с ориентиром в ₽ и $.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div>
+          <h2 data-i18n="cta.title">Покажем на вашей локации</h2>
+          <p data-i18n="cta.body">Линейный персонал получает ровно те элементы информации, которые ему нужны, там, где он уже работает.</p>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="/demobot/" data-i18n="nav.demo">Демо бот</a>
+          <a class="btn btn-secondary" href="/demoanalytics/" data-i18n="nav.analytics">Демо аналитика</a>
+          <button class="btn btn-ghost" type="button" data-lead data-i18n="nav.contact">Запросить контакт</button>
+        </div>
+      </section>
+
+      <footer>
+        <span class="footer-brand">
+          <img src="./img/logo-hostai.png" alt="" />
+          Host AI
+        </span>
+        <a href="https://t.me/+77772362787" data-i18n="footer.telegram">Написать в Telegram</a>
+        <a href="mailto:sj@hostai.kz">sj@hostai.kz</a>
+        <a href="tel:+77772362787">+7 777 236 27 87</a>
+      </footer>
+    </div>
+
+    <div class="modal" id="videoModal" hidden>
+      <div class="modal-back" data-video-close></div>
+      <div class="video-modal-box" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+        <button class="modal-x" type="button" data-video-close data-i18n-aria="cases.close" aria-label="Закрыть видео">×</button>
+        <video id="caseVideo" controls playsinline preload="none"></video>
+        <div class="video-modal-cap">
+          <strong id="videoModalTitle"></strong>
+          <span id="videoModalBody"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="leadModal" hidden>
+      <div class="modal-back" data-close></div>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="leadTitle">
+        <button class="modal-x" type="button" data-close data-i18n-aria="lead.close" aria-label="Закрыть">×</button>
+        <h3 id="leadTitle" data-i18n="lead.title">Бесплатная демонстрация</h3>
+        <p class="modal-sub" data-i18n="lead.sub">Оставьте контакты — свяжемся и покажем систему на примере вашего объекта.</p>
+        <form class="lead" id="leadForm" novalidate>
+          <input id="leadName" type="text" placeholder="Ваше имя" maxlength="100" autocomplete="name" data-i18n-placeholder="lead.namePh" />
+          <input id="leadPhone" type="tel" placeholder="Телефон" maxlength="40" autocomplete="tel" data-i18n-placeholder="lead.phonePh" />
+          <button class="btn btn-lead" id="leadBtn" type="submit">
+            <span id="leadBtnText" data-i18n="lead.submit">Отправить</span>
+            <span id="leadSpinner" class="spinner" hidden></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast-icon" id="toastIcon">✓</span>
+      <span id="toastMessage"></span>
+    </div>
+
+    <script>
+      (function () {
+        var ENDPOINT = "https://74xdvtuomzxbzyuu6n2w2eiqfy0cqkkz.lambda-url.eu-west-1.on.aws/";
+        var SECRET = "RpCkVE17N-REJRVex4mXhpptNrYtTOnsS83QsOpmXrY";
+
+        var I18N = {
+          ru: {
+            "meta.title": "Host AI — ИИ-видеоаналитика для кафе, ресторанов и ритейла | СНГ",
+            "meta.description": "Host AI — умная видеоаналитика и ИИ-узнаваемость посетителей для HoReCa и ритейла в СНГ. Работает на камерах видеонаблюдения, Excel и Telegram: очередь, смены, кухня, средний чек. Казахстан, Центральная Азия, Россия.",
+            "meta.ogTitle": "Host AI — ИИ-видеоаналитика для HoReCa и ритейла в СНГ",
+            "meta.ogDescription": "Умная видеоаналитика на ваших камерах: узнаваемость посетителей, очередь, смены и кухня — без нового приложения. Для кафе, ресторанов и ритейла.",
+            "meta.twitterTitle": "Host AI — ИИ-видеоаналитика для кафе и ресторанов",
+            "meta.twitterDescription": "Компьютерное зрение для HoReCa и ритейла в СНГ: посетители, очереди и кухня на уже стоящих камерах.",
+            "meta.keywords": "видеоаналитика, ИИ видеоаналитика, компьютерное зрение ресторан, умная видеоаналитика кафе, AI video analytics restaurant, HoReCa, ритейл, Казахстан, СНГ",
+            "meta.ogImageAlt": "Host AI — ИИ-узнаваемость посетителей на точке обслуживания",
+            "meta.heroImgAlt": "Посетитель входит в заведение — Host AI распознаёт гостя по камере видеонаблюдения",
+            "nav.langAria": "Язык",
+            "nav.analytics": "Демо аналитика",
+            "nav.demo": "Демо бот",
+            "nav.login": "Авторизоваться",
+            "nav.contact": "Запросить контакт",
+            "hero.title": "ИИ-видеоаналитика и узнаваемость посетителей для HoReCa и ритейла",
+            "hero.lede": "Умная видеоаналитика на камерах, которые уже стоят: очередь, смены и посетители в Telegram и Excel — для кафе, ресторанов и ритейла в СНГ.",
+            "hero.analytics": "Смотреть демо аналитику",
+            "adv.title": "Уникальные преимущества",
+            "adv.lead": "Не учёт «трафика за день», а управленческая картина аудитории, формата визитов и инфраструктуры, которая уже есть.",
+            "adv.a1.title": "Профили аудитории без участия персонала",
+            "adv.a1.body": "Система сама выстраивает профили по <mark>паттернам поведения</mark>, частоте и времени визитов. Управляющий видит не дневной трафик, а <mark>изменения структуры</mark> постоянных, новых и возвращающихся — по дням недели и кампаниям.",
+            "adv.a2.title": "Формат визита и связь с чеком",
+            "adv.a2.body": "Автоматически различает <mark>бизнес-встречи, пары, компании и одиночные визиты</mark>. С POS видно, какие группы тянут основной чек — и почему он меняется вечером в пятницу: зал, состав групп и результат смены в одной картине.",
+            "adv.a3.title": "На уже стоящей инфраструктуре",
+            "adv.a3.body": "Работает на вашем <mark>видеонаблюдении</mark>. Без новых приложений для хостес и официантов: глубокая аналитика — в управленческих дашбордах, настройки и уведомления — в <mark>Excel и Telegram</mark>.",
+            "how.title": "Как это работает",
+            "how.lead": "Excel, Telegram и уже стоящие камера с кассой — без нового приложения на точке.",
+            "how.camTitle": "Камера",
+            "how.step1.num": "01 · НАСТРОЙКА",
+            "how.step1.title": "Excel остаётся привычным слоем",
+            "how.step1.body": "для сотрудников и менеджеров.",
+            "how.step2.num": "02 · ЗНАКОМЫЙ ИНТЕРФЕЙС",
+            "how.step2.title": "Telegram",
+            "how.step2.body": "без скачивания, новых логинов и смены решения.",
+            "how.step3.num": "03 · ЖИВЫЕ ДАННЫЕ",
+            "how.step3.title": "Камера + POS",
+            "how.step3.body": "Синхронизация камеры и POS-системы выдаёт средний чек на каждого посетителя.",
+            "how.flow.title": "В момент визита посетителя",
+            "how.flow.chip1": "Мгновенное уведомление в Telegram",
+            "how.flow.chip2": "комментарий сотрудника",
+            "how.flow.chip3": "количество визитов",
+            "how.flow.chip4": "предпочтения посетителей",
+            "how.flow.chip5": "ценность посетителя",
+            "trust.title": "Нам доверяют",
+            "trust.lead": "Локации, которые уже работают со сменой и посетителем в Telegram.",
+            "pricing.title": "Три уровня автоматизации",
+            "pricing.currencyAria": "Валюта цен",
+            "pricing.lead": "Цены за одну локацию в месяц. Внедрение и обучение — в составе подписки.",
+            "pricing.period": "/ мес.",
+            "pricing.hint.kzt": "Базовая валюта — тенге. ₽ и $ — ориентировочный эквивалент.",
+            "pricing.hint.rub": "Показаны ориентировочные цены в рублях. Базовая валюта — тенге.",
+            "pricing.hint.usd": "Показаны ориентировочные цены в USD. Базовая валюта — тенге.",
+            "pricing.tier1.title": "Управление сменой",
+            "pricing.tier1.f1": "Планирование графиков смен",
+            "pricing.tier1.f2": "Чек-листы и база знаний",
+            "pricing.tier1.f3": "Доход сотрудника за смену",
+            "pricing.tier2.title": "Персонализация",
+            "pricing.tier2.f1": "ИИ-распознавание посетителей (<3 сек)",
+            "pricing.tier2.f2": "История визитов и предпочтений",
+            "pricing.tier2.f3": "Аналитика: сегмент и время",
+            "pricing.tier3.title": "Enterprise OS",
+            "pricing.tier3.f1": "Система лояльности",
+            "pricing.tier3.f2": "Глубокая аналитика",
+            "pricing.tier3.f3": "Сетевой контроль",
+            "pricing.tier3.f4": "API",
+            "result.title": "Результат",
+            "result.r1.title": "Гиперперсонализация",
+            "result.r1.body": "для посетителей без лишних шагов.",
+            "result.r2.title": "Смена, доход, задачи",
+            "result.r2.body": "и база знаний в одно касание.",
+            "result.r3.title": "На вашей инфраструктуре",
+            "result.r3.body": "система работает на том, что уже стоит.",
+            "result.r4.title": "Без нового железа",
+            "result.r4.body": "не нужно учить и покупать новое оборудование.",
+            "cases.title": "Кейсы на видео",
+            "cases.lead": "Короткие примеры с уже стоящих камер: очередь, вход и кухня — без нового железа и приложений для персонала.",
+            "cases.c1.tag": "Кафе · очередь",
+            "cases.c1.title": "Скорость обслуживания на кассе",
+            "cases.c1.body": "Камера видит посетителя у стойки и сотрудника за POS — ожидание и нагрузка смены без ручного учёта.",
+            "cases.c2.tag": "Офис · HR",
+            "cases.c2.title": "Присутствие у входа и ресепшена",
+            "cases.c2.body": "Распознавание на входе и у выхода — смены, посетители и потоки без отдельных турникетов «с нуля».",
+            "cases.c3.tag": "Кухня · линия",
+            "cases.c3.title": "Зоны и время на производстве",
+            "cases.c3.body": "Сотрудники и рабочие зоны на камере кухни: кто где стоит и сколько длится операция — для пропускной способности смены.",
+            "cases.close": "Закрыть видео",
+            "faq.title": "Частые вопросы",
+            "faq.lead": "Ответы для управляющих кафе, ресторанов и ритейла, которые ищут ИИ-видеоаналитику в СНГ.",
+            "faq.q1": "Что такое Host AI и для кого это решение?",
+            "faq.a1": "Host AI — ИИ-видеоаналитика и узнаваемость посетителей для кафе, ресторанов, HoReCa и ритейла. Работает на уже стоящих камерах; смена и уведомления — в Telegram и Excel.",
+            "faq.q2": "Нужны ли новые камеры для умной видеоаналитики?",
+            "faq.a2": "Нет. Подключаемся к существующему видеонаблюдению. Новое железо и отдельные приложения для линейного персонала не нужны.",
+            "faq.q3": "Чем это лучше обычного подсчёта трафика в кафе?",
+            "faq.a3": "Система строит профили по частоте и времени визитов, видит формат посещения и при связи с POS показывает, какие группы формируют средний чек и результат смены.",
+            "faq.q4": "Помогает ли компьютерное зрение на кухне и в очереди?",
+            "faq.a4": "Да: измеряем ожидание у кассы, присутствие у входа и время операций по зонам кухни — без ручного учёта и без нового приложения на точке.",
+            "faq.q5": "Где Host AI работает и на каких языках?",
+            "faq.a5": "Фокус — Казахстан, Центральная Азия и русскоязычный HoReCa/ритейл в СНГ. Интерфейс на русском и английском, цены — в тенге с ориентиром в ₽ и $.",
+            "cta.title": "Покажем на вашей локации",
+            "cta.body": "Линейный персонал получает ровно те элементы информации, которые ему нужны, там, где он уже работает.",
+            "footer.telegram": "Написать в Telegram",
+            "lead.close": "Закрыть",
+            "lead.title": "Бесплатная демонстрация",
+            "lead.sub": "Оставьте контакты — свяжемся и покажем систему на примере вашего объекта.",
+            "lead.namePh": "Ваше имя",
+            "lead.phonePh": "Телефон",
+            "lead.submit": "Отправить",
+            "lead.sending": "Отправляем…",
+            "toast.nameRequired": "Укажите, пожалуйста, ваше имя",
+            "toast.phoneRequired": "Укажите телефон для связи",
+            "toast.success": "Спасибо! Свяжемся с вами в ближайшее время.",
+            "toast.error": "Ошибка: ",
+            "toast.errorRetry": "попробуйте ещё раз",
+            "toast.network": "Сеть недоступна. Позвоните: +7 777 236 27 87"
+          },
+          en: {
+            "meta.title": "Host AI — AI video analytics for cafes, restaurants & retail | CIS",
+            "meta.description": "Host AI: smart video analytics and AI visitor recognition for hospitality, HoReCa and retail in CIS. Runs on existing CCTV, Excel and Telegram — queues, shifts, kitchen, average check. Kazakhstan, Central Asia, Russia.",
+            "meta.ogTitle": "Host AI — AI video analytics for hospitality & retail in CIS",
+            "meta.ogDescription": "Smart video analytics on cameras you already have: visitor recognition, queues, shifts and kitchen — no new frontline app. Built for cafes, restaurants and retail.",
+            "meta.twitterTitle": "Host AI — AI video analytics for cafes & restaurants",
+            "meta.twitterDescription": "Computer vision for HoReCa and retail in CIS: visitors, queues and kitchen on existing CCTV.",
+            "meta.keywords": "AI video analytics restaurant, smart video analytics cafe, computer vision hospitality, HoReCa analytics, retail visitor recognition, kitchen CV, queue analytics, CIS, Kazakhstan",
+            "meta.ogImageAlt": "Host AI — AI visitor recognition at the venue entrance",
+            "meta.heroImgAlt": "Visitor entering a venue — Host AI recognizes them from CCTV",
+            "nav.langAria": "Language",
+            "nav.analytics": "Demo analytics",
+            "nav.demo": "Demo bot",
+            "nav.login": "Sign in",
+            "nav.contact": "Request contact",
+            "hero.title": "AI video analytics and visitor recognition for hospitality & retail",
+            "hero.lede": "Smart video analytics on cameras you already have: queues, shifts and visitors in Telegram and Excel — for cafes, restaurants and retail across CIS.",
+            "hero.analytics": "View demo analytics",
+            "adv.title": "What sets us apart",
+            "adv.lead": "Not daily foot traffic — a management view of your audience, visit formats, and the infrastructure you already run.",
+            "adv.a1.title": "Audience profiles without staff input",
+            "adv.a1.body": "The system builds profiles from <mark>behavior patterns</mark>, visit frequency, and timing. Managers see not just daily traffic, but <mark>shifts in structure</mark> — regulars, newcomers, and returning visitors — by weekday and campaign.",
+            "adv.a2.title": "Visit format tied to the check",
+            "adv.a2.body": "Automatically classifies <mark>business meetings, couples, large groups, and solo visits</mark>. With POS, you see which groups drive the main check — and why Friday evening changes: floor load, group mix, and shift result in one view.",
+            "adv.a3.title": "On the cameras you already have",
+            "adv.a3.body": "Runs on your existing <mark>video surveillance</mark>. No new apps for hosts or waitstaff: deep analytics live in management dashboards; setup and alerts stay in <mark>Excel and Telegram</mark>.",
+            "how.title": "How it works",
+            "how.lead": "Excel, Telegram, and the cameras and POS you already have — no new app at the location.",
+            "how.camTitle": "Camera",
+            "how.step1.num": "01 · SETUP",
+            "how.step1.title": "Excel stays the familiar layer",
+            "how.step1.body": "for staff and managers.",
+            "how.step2.num": "02 · FAMILIAR INTERFACE",
+            "how.step2.title": "Telegram",
+            "how.step2.body": "no downloads, new logins, or forced tool switches.",
+            "how.step3.num": "03 · LIVE DATA",
+            "how.step3.title": "Camera + POS",
+            "how.step3.body": "Camera and POS sync deliver average spend per visitor.",
+            "how.flow.title": "The moment a visitor arrives",
+            "how.flow.chip1": "Instant Telegram alert",
+            "how.flow.chip2": "staff note",
+            "how.flow.chip3": "visit count",
+            "how.flow.chip4": "visitor preferences",
+            "how.flow.chip5": "visitor value",
+            "trust.title": "Trusted by",
+            "trust.lead": "Locations already running shifts and visitor context in Telegram.",
+            "pricing.title": "Three levels of automation",
+            "pricing.currencyAria": "Price currency",
+            "pricing.lead": "Pricing per location per month. Onboarding and training included.",
+            "pricing.period": "/ mo.",
+            "pricing.hint.kzt": "Base currency is tenge. ₽ and $ are approximate equivalents.",
+            "pricing.hint.rub": "Approximate prices in rubles. Base currency is tenge.",
+            "pricing.hint.usd": "Approximate prices in USD. Base currency is tenge.",
+            "pricing.tier1.title": "Shift management",
+            "pricing.tier1.f1": "Shift schedule planning",
+            "pricing.tier1.f2": "Checklists and knowledge base",
+            "pricing.tier1.f3": "Staff earnings per shift",
+            "pricing.tier2.title": "Personalization",
+            "pricing.tier2.f1": "AI visitor recognition (<3 sec)",
+            "pricing.tier2.f2": "Visit history and preferences",
+            "pricing.tier2.f3": "Analytics: segment and timing",
+            "pricing.tier3.title": "Enterprise OS",
+            "pricing.tier3.f1": "Loyalty system",
+            "pricing.tier3.f2": "Deep analytics",
+            "pricing.tier3.f3": "Multi-site control",
+            "pricing.tier3.f4": "API",
+            "result.title": "What you get",
+            "result.r1.title": "Hyper-personalization",
+            "result.r1.body": "for visitors without extra steps.",
+            "result.r2.title": "Shifts, pay, tasks",
+            "result.r2.body": "and knowledge base in one tap.",
+            "result.r3.title": "On your infrastructure",
+            "result.r3.body": "runs on what you already have installed.",
+            "result.r4.title": "No new hardware",
+            "result.r4.body": "no need to buy or retrain on new equipment.",
+            "cases.title": "Video cases",
+            "cases.lead": "Short examples from cameras you already have: queue, entrance, and kitchen — no new hardware or staff apps.",
+            "cases.c1.tag": "Cafe · queue",
+            "cases.c1.title": "Service speed at the counter",
+            "cases.c1.body": "The camera sees the visitor at the counter and staff at the POS — wait time and shift load without manual tracking.",
+            "cases.c2.tag": "Office · HR",
+            "cases.c2.title": "Presence at entrance and reception",
+            "cases.c2.body": "Recognition at entry and exit — shifts, visitors, and flows without installing new turnstiles from scratch.",
+            "cases.c3.tag": "Kitchen · line",
+            "cases.c3.title": "Zones and time on the line",
+            "cases.c3.body": "Staff and work zones on the kitchen camera: who stands where and how long an operation takes — for shift throughput.",
+            "cases.close": "Close video",
+            "faq.title": "FAQ",
+            "faq.lead": "Answers for cafe, restaurant and retail managers looking for AI video analytics in CIS.",
+            "faq.q1": "What is Host AI and who is it for?",
+            "faq.a1": "Host AI is AI video analytics and visitor recognition for cafes, restaurants, HoReCa and retail. It runs on cameras you already have; shifts and alerts live in Telegram and Excel.",
+            "faq.q2": "Do I need new cameras for smart video analytics?",
+            "faq.a2": "No. We connect to existing CCTV. No new hardware or separate apps for frontline staff.",
+            "faq.q3": "How is this better than counting cafe foot traffic?",
+            "faq.a3": "The system builds profiles by visit frequency and timing, sees visit format, and with POS shows which groups drive average check and shift results.",
+            "faq.q4": "Can computer vision help with kitchen and queues?",
+            "faq.a4": "Yes: we measure wait at the counter, presence at the entrance, and kitchen zone operation time — without manual logs or a new app on site.",
+            "faq.q5": "Where does Host AI work and in which languages?",
+            "faq.a5": "Focus is Kazakhstan, Central Asia and Russian-speaking HoReCa/retail across CIS. UI in Russian and English; pricing in tenge with ₽ and $ guides.",
+            "cta.title": "We'll show it at your location",
+            "cta.body": "Frontline staff get exactly the information they need, where they already work.",
+            "footer.telegram": "Message on Telegram",
+            "lead.close": "Close",
+            "lead.title": "Free demo",
+            "lead.sub": "Leave your contacts — we'll reach out and walk through the system using your venue.",
+            "lead.namePh": "Your name",
+            "lead.phonePh": "Phone",
+            "lead.submit": "Send",
+            "lead.sending": "Sending…",
+            "toast.nameRequired": "Please enter your name",
+            "toast.phoneRequired": "Please enter a phone number",
+            "toast.success": "Thanks! We'll be in touch shortly.",
+            "toast.error": "Error: ",
+            "toast.errorRetry": "please try again",
+            "toast.network": "Network unavailable. Call: +7 777 236 27 87"
+          }
+        };
+
+        var currentLang = "ru";
+        var currentCurrency = "kzt";
+
+        function t(key) {
+          var dict = I18N[currentLang] || I18N.ru;
+          return dict[key] != null ? dict[key] : (I18N.ru[key] || key);
+        }
+
+        function setMeta(name, content, isProp) {
+          var sel = isProp ? 'meta[property="' + name + '"]' : 'meta[name="' + name + '"]';
+          var el = document.querySelector(sel);
+          if (el) el.setAttribute("content", content);
+        }
+
+        function setLang(lang) {
+          if (lang !== "en" && lang !== "ru") lang = "ru";
+          currentLang = lang;
+          document.documentElement.lang = lang;
+          try {
+            localStorage.setItem("hostai-lang", lang);
+          } catch (e) {}
+
+          var dict = I18N[lang];
+          document.querySelectorAll("[data-i18n]").forEach(function (el) {
+            var key = el.getAttribute("data-i18n");
+            if (dict[key] != null) el.textContent = dict[key];
+          });
+          document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+            var key = el.getAttribute("data-i18n-html");
+            if (dict[key] != null) el.innerHTML = dict[key];
+          });
+          document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+            var key = el.getAttribute("data-i18n-placeholder");
+            if (dict[key] != null) el.setAttribute("placeholder", dict[key]);
+          });
+          document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+            var key = el.getAttribute("data-i18n-aria");
+            if (dict[key] != null) el.setAttribute("aria-label", dict[key]);
+          });
+          document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+            var key = el.getAttribute("data-i18n-title");
+            if (dict[key] != null) el.setAttribute("title", dict[key]);
+          });
+
+          document.title = dict["meta.title"];
+          setMeta("description", dict["meta.description"], false);
+          setMeta("keywords", dict["meta.keywords"], false);
+          setMeta("language", lang === "en" ? "English" : "Russian", false);
+          setMeta("og:title", dict["meta.ogTitle"], true);
+          setMeta("og:description", dict["meta.ogDescription"], true);
+          setMeta("og:locale", lang === "en" ? "en_US" : "ru_KZ", true);
+          setMeta("og:image:alt", dict["meta.ogImageAlt"], true);
+          setMeta("twitter:title", dict["meta.twitterTitle"], false);
+          setMeta("twitter:description", dict["meta.twitterDescription"], false);
+          setMeta("twitter:image:alt", dict["meta.ogImageAlt"], false);
+
+          var heroImg = document.querySelector(".hero-media img");
+          if (heroImg && dict["meta.heroImgAlt"]) heroImg.setAttribute("alt", dict["meta.heroImgAlt"]);
+
+          document.querySelectorAll(".lang-switch [data-lang]").forEach(function (btn) {
+            btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
+          });
+
+          try {
+            var u = new URL(window.location.href);
+            u.searchParams.set("lang", lang);
+            if (u.hash === "#lead") {
+              /* keep lead hash */
+            }
+            window.history.replaceState({}, "", u.pathname + u.search + u.hash);
+          } catch (e) {}
+
+          if (!btn.disabled) btnText.textContent = dict["lead.submit"];
+          setCurrency(currentCurrency);
+        }
+
+        var form = document.getElementById("leadForm");
+        var nameEl = document.getElementById("leadName");
+        var phoneEl = document.getElementById("leadPhone");
+        var btn = document.getElementById("leadBtn");
+        var btnText = document.getElementById("leadBtnText");
+        var spinner = document.getElementById("leadSpinner");
+        var toast = document.getElementById("toast");
+        var toastMsg = document.getElementById("toastMessage");
+        var toastIc = document.getElementById("toastIcon");
+        var modal = document.getElementById("leadModal");
+        var lastFocused = null;
+        var toastTimer;
+
+        function showToast(msg, isError) {
+          toastMsg.textContent = msg;
+          toast.classList.toggle("error", !!isError);
+          toastIc.textContent = isError ? "!" : "✓";
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.remove("show");
+          }, 5000);
+        }
+
+        function flagInvalid(el, msg) {
+          showToast(msg, true);
+          el.classList.add("err");
+          el.focus();
+          setTimeout(function () {
+            el.classList.remove("err");
+          }, 2500);
+        }
+
+        function busy(state) {
+          btn.disabled = state;
+          btnText.textContent = state ? t("lead.sending") : t("lead.submit");
+          spinner.hidden = !state;
+        }
+
+        function openModal(e) {
+          if (e) e.preventDefault();
+          lastFocused = document.activeElement;
+          modal.hidden = false;
+          document.body.style.overflow = "hidden";
+          setTimeout(function () {
+            nameEl.focus();
+          }, 60);
+        }
+
+        function closeModal() {
+          modal.hidden = true;
+          document.body.style.overflow = "";
+          if (lastFocused) lastFocused.focus();
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = nameEl.value.trim();
+          var phone = phoneEl.value.trim();
+          if (!name) return flagInvalid(nameEl, t("toast.nameRequired"));
+          if (phone.replace(/\D/g, "").length < 10) {
+            return flagInvalid(phoneEl, t("toast.phoneRequired"));
+          }
+          busy(true);
+          fetch(ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + SECRET,
+            },
+            body: JSON.stringify({ name: name, phone: phone }),
+          })
+            .then(function (r) {
+              return r.json();
+            })
+            .then(function (d) {
+              if (d && d.success) {
+                showToast(t("toast.success"));
+                form.reset();
+                closeModal();
+              } else {
+                showToast(t("toast.error") + ((d && d.error) || t("toast.errorRetry")), true);
+              }
+            })
+            .catch(function () {
+              showToast(t("toast.network"), true);
+            })
+            .finally(function () {
+              busy(false);
+            });
+        });
+
+        document.querySelectorAll("[data-lead]").forEach(function (el) {
+          el.addEventListener("click", openModal);
+        });
+        modal.querySelectorAll("[data-close]").forEach(function (el) {
+          el.addEventListener("click", closeModal);
+        });
+
+        var videoModal = document.getElementById("videoModal");
+        var caseVideo = document.getElementById("caseVideo");
+        var videoModalTitle = document.getElementById("videoModalTitle");
+        var videoModalBody = document.getElementById("videoModalBody");
+        var lastCaseBtn = null;
+
+        function openCaseVideo(btn) {
+          if (!videoModal || !caseVideo) return;
+          lastCaseBtn = btn;
+          var src = btn.getAttribute("data-case-video");
+          var poster = btn.getAttribute("data-case-poster") || "";
+          var titleKey = btn.getAttribute("data-case-title-key");
+          var bodyKey = btn.getAttribute("data-case-body-key");
+          videoModalTitle.textContent = titleKey ? t(titleKey) : "";
+          videoModalBody.textContent = bodyKey ? t(bodyKey) : "";
+          caseVideo.pause();
+          caseVideo.removeAttribute("src");
+          caseVideo.load();
+          if (poster) caseVideo.setAttribute("poster", poster);
+          caseVideo.src = src;
+          videoModal.hidden = false;
+          document.body.style.overflow = "hidden";
+          caseVideo.play().catch(function () {});
+        }
+
+        function closeCaseVideo() {
+          if (!videoModal || !caseVideo) return;
+          caseVideo.pause();
+          caseVideo.removeAttribute("src");
+          caseVideo.load();
+          videoModal.hidden = true;
+          if (modal.hidden) document.body.style.overflow = "";
+          if (lastCaseBtn) lastCaseBtn.focus();
+        }
+
+        document.querySelectorAll("[data-case-video]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            openCaseVideo(el);
+          });
+        });
+        if (videoModal) {
+          videoModal.querySelectorAll("[data-video-close]").forEach(function (el) {
+            el.addEventListener("click", closeCaseVideo);
+          });
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape") return;
+          if (videoModal && !videoModal.hidden) {
+            closeCaseVideo();
+            return;
+          }
+          if (!modal.hidden) closeModal();
+        });
+
+        // Open lead form when arriving from other pages (?lead=1 or #lead)
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (params.get("lead") === "1" || window.location.hash === "#lead") {
+            openModal();
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState({}, "", window.location.pathname);
+            }
+          }
+        } catch (e) {}
+
+        var currencyBtns = document.querySelectorAll(".currency-switch [data-currency]");
+        var priceBlocks = document.querySelectorAll("#pricing .price");
+        var currencyHint = document.getElementById("currencyHint");
+
+        function currencyFromCountry(code) {
+          var c = String(code || "").toUpperCase();
+          if (c === "KZ") return "kzt";
+          if (c === "RU") return "rub";
+          return "usd";
+        }
+
+        function setCurrency(code, opts) {
+          opts = opts || {};
+          if (code !== "kzt" && code !== "rub" && code !== "usd") code = "usd";
+          currentCurrency = code;
+          currencyBtns.forEach(function (btn) {
+            btn.setAttribute("aria-pressed", btn.getAttribute("data-currency") === code ? "true" : "false");
+          });
+          var langSuffix = currentLang === "en" ? "en" : "ru";
+          priceBlocks.forEach(function (block) {
+            var main = block.querySelector("[data-price-main]");
+            var alt = block.querySelector("[data-price-alt]");
+            var priced = block.getAttribute("data-" + code + "-" + langSuffix);
+            if (!priced) priced = block.getAttribute("data-" + code + "-ru") || "";
+            if (main) main.textContent = priced;
+            if (alt) alt.textContent = block.getAttribute("data-alt-" + code) || "";
+          });
+          if (currencyHint) currencyHint.textContent = t("pricing.hint." + code);
+          if (opts.manual) {
+            try {
+              localStorage.setItem("hostai-currency", code);
+              localStorage.setItem("hostai-currency-manual", "1");
+            } catch (e) {}
+          }
+        }
+
+        currencyBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setCurrency(btn.getAttribute("data-currency"), { manual: true });
+          });
+        });
+
+        document.querySelectorAll(".lang-switch [data-lang]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setLang(btn.getAttribute("data-lang"));
+          });
+        });
+
+        // CIS (+ common Russian-speaking neighbors): default RU. Everywhere else: EN.
+        var CIS_COUNTRIES = {
+          AM: 1, AZ: 1, BY: 1, GE: 1, KG: 1, KZ: 1, MD: 1,
+          RU: 1, TJ: 1, TM: 1, UA: 1, UZ: 1
+        };
+
+        function langFromCountry(code) {
+          var c = String(code || "").toUpperCase();
+          return CIS_COUNTRIES[c] ? "ru" : "en";
+        }
+
+        function readStoredLang() {
+          try {
+            var v = localStorage.getItem("hostai-lang");
+            if (v === "en" || v === "ru") return v;
+          } catch (e) {}
+          return null;
+        }
+
+        function readQueryLang() {
+          try {
+            var q = new URLSearchParams(window.location.search).get("lang");
+            if (q === "en" || q === "ru") return q;
+          } catch (e) {}
+          return null;
+        }
+
+        function applyGeoDefaults() {
+          var queryLang = readQueryLang();
+          var storedLang = readStoredLang();
+          var currencyManual = false;
+          var savedCurrency = "";
+          try {
+            currencyManual = localStorage.getItem("hostai-currency-manual") === "1";
+            savedCurrency = localStorage.getItem("hostai-currency") || "";
+          } catch (e) {}
+
+          // Explicit ?lang= wins for shareable SEO / AI agent links; then storage; else geo.
+          var lockedLang = queryLang || storedLang;
+
+          if (lockedLang) setLang(lockedLang);
+          else setLang("ru"); // brief fallback until geo resolves
+
+          if (currencyManual && (savedCurrency === "kzt" || savedCurrency === "rub" || savedCurrency === "usd")) {
+            setCurrency(savedCurrency);
+          }
+
+          if (lockedLang && currencyManual) return;
+
+          fetch("https://get.geojs.io/v1/ip/country.json", { credentials: "omit" })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              var code = d && (d.country || d.country_code);
+              if (!lockedLang) setLang(langFromCountry(code));
+              if (!(currencyManual && (savedCurrency === "kzt" || savedCurrency === "rub" || savedCurrency === "usd"))) {
+                setCurrency(currencyFromCountry(code));
+              }
+            })
+            .catch(function () {
+              if (!lockedLang) setLang("ru");
+              if (!(currencyManual && (savedCurrency === "kzt" || savedCurrency === "rub" || savedCurrency === "usd"))) {
+                setCurrency("kzt");
+              }
+            });
+        }
+
+        applyGeoDefaults();
+      })();
+    </script>
+  </body>
+</html>

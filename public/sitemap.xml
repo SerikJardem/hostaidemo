@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
+>
+  <url>
+    <loc>https://www.hostai.kz/</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.hostai.kz/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hostai.kz/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hostai.kz/" />
+    <image:image>
+      <image:loc>https://www.hostai.kz/img/guest-entering.png</image:loc>
+      <image:title>Host AI — AI visitor recognition for hospitality and retail</image:title>
+      <image:caption>ИИ-видеоаналитика и узнаваемость посетителей для кафе, ресторанов и ритейла в СНГ</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.hostai.kz/img/logo-hostai.png</image:loc>
+      <image:title>Host AI logo</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.hostai.kz/video/cases/queue-poster.jpg</video:thumbnail_loc>
+      <video:title>Service speed at the cafe counter — Host AI</video:title>
+      <video:description>Computer vision for cafe queues: visitor at counter and staff at POS, wait-time analytics without a new app.</video:description>
+      <video:content_loc>https://www.hostai.kz/video/cases/queue.mp4</video:content_loc>
+      <video:publication_date>2026-10-26T12:00:00+05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.hostai.kz/video/cases/hr-poster.jpg</video:thumbnail_loc>
+      <video:title>Entrance and reception presence — Host AI</video:title>
+      <video:description>AI recognition at entrance and reception for shifts and visitor flows in CIS offices and venues.</video:description>
+      <video:content_loc>https://www.hostai.kz/video/cases/hr.mp4</video:content_loc>
+      <video:publication_date>2026-10-26T12:00:00+05:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.hostai.kz/video/cases/kitchen-poster.jpg</video:thumbnail_loc>
+      <video:title>Kitchen zone analytics — Host AI</video:title>
+      <video:description>Restaurant kitchen computer-vision analytics: staff zones and operation time for shift throughput.</video:description>
+      <video:content_loc>https://www.hostai.kz/video/cases/kitchen.mp4</video:content_loc>
+      <video:publication_date>2026-10-26T12:00:00+05:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.hostai.kz/?lang=ru</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.hostai.kz/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hostai.kz/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hostai.kz/" />
+  </url>
+  <url>
+    <loc>https://www.hostai.kz/?lang=en</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.hostai.kz/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hostai.kz/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hostai.kz/" />
+  </url>
+  <url>
+    <loc>https://www.hostai.kz/demobot/</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hostai.kz/demoanalytics/</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.hostai.kz/landing.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.hostai.kz/HostAI-landing.pdf</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+</urlset>
