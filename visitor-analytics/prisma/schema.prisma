@@ -1,0 +1,73 @@
+// Host AI — Guest Analytics Workspace
+// Prisma schema (SQLite). Real application data backing the three analytics views.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// A restaurant venue. The authorized user manages one or more venues.
+model Venue {
+  id        String   @id @default(cuid())
+  name      String
+  address   String?
+  timezone  String   @default("Asia/Almaty")
+  createdAt DateTime @default(now())
+
+  guests Guest[]
+  visits Visit[]
+
+  @@map("venues")
+}
+
+/// A recognized person observed at a venue. Identifiers are internal only.
+model Guest {
+  id        String   @id @default(cuid())
+  venueId   String
+  /// Display name. May be a real name or a synthetic ID like «Посетитель #1042».
+  name      String
+  /// Stable human-readable reference shown across the workspace.
+  refCode   String
+  photoUrl  String?
+  /// Once an authorized user classifies a person as staff, analytics exclude them.
+  isEmployee Boolean  @default(false)
+  /// Who toggled the employee flag (simulated authorized user).
+  employeeSetBy String?
+  employeeSetAt DateTime?
+  firstSeenAt DateTime
+  /// CV-derived attributes (from a face-recognition / computer-vision pipeline).
+  /// gender: "male" | "female" (as detected by the CV system).
+  gender     String?
+  /// ageRange: e.g. "18-25", "26-35", "36-45", "46-55", "56+"
+  ageRange   String?
+  createdAt DateTime @default(now())
+
+  venue  Venue   @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  visits Visit[]
+
+  @@unique([venueId, refCode])
+  @@index([venueId])
+  @@map("guests")
+}
+
+/// A single recorded arrival of a guest at a venue.
+/// Only an arrival timestamp is stored; we intentionally do not store
+/// presence/exit intervals, so social signals describe arrival-time proximity.
+model Visit {
+  id        String   @id @default(cuid())
+  guestId   String
+  venueId   String
+  enteredAt DateTime
+  createdAt DateTime @default(now())
+
+  guest Guest @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  venue Venue @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@index([venueId, enteredAt])
+  @@index([guestId, enteredAt])
+  @@map("visits")
+}

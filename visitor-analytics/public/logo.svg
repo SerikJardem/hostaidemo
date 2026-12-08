@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Host AI">
+  <rect width="64" height="64" rx="14" fill="#0a332c"/>
+  <g fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="16" r="2.6" stroke="none"/>
+    <circle cx="32" cy="14" r="2.6" stroke="none"/>
+    <circle cx="46" cy="16" r="2.6" stroke="none"/>
+    <circle cx="18" cy="32" r="2.6" stroke="none"/>
+    <circle cx="32" cy="32" r="3" stroke="none"/>
+    <circle cx="46" cy="32" r="2.6" stroke="none"/>
+    <circle cx="18" cy="48" r="2.6" stroke="none"/>
+    <circle cx="32" cy="50" r="2.6" stroke="none"/>
+    <circle cx="46" cy="48" r="2.6" stroke="none"/>
+    <path fill="none" d="M18 16L32 14L46 16M18 32L32 32L46 32M18 48L32 50L46 48M18 16L18 32L18 48M46 16L46 32L46 48M32 14L32 32L32 50M18 16L32 32L46 48M46 16L32 32L18 48"/>
+  </g>
+</svg>

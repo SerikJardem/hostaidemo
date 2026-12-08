@@ -1,0 +1,20 @@
+---
+description: Overview KPI and chart metric definitions for owner analytics
+globs: src/lib/analytics.ts,src/lib/i18n/dictionary.ts,src/components/workspace/overview/**,METRICS.md
+alwaysApply: false
+---
+
+# Dashboard metrics
+
+Canonical definitions: `METRICS.md`. Review skill: `hostai-dashboard-metrics`.
+
+## Hard rules
+
+1. Overview **Разовые / One-time** = visit-days in range == 1; **Повторные / Repeat** = visit-days ≥ 2.
+2. Never label one-timers «Постоянные» using `isNewVisitor` / face age on the overview donut or those KPIs.
+3. One-time count must match frequency bucket “1”; repeat ≈ “2–3” + “4+”.
+4. Counts use visit-days (`Asia/Almaty`), not raw detections.
+5. Update `METRICS.md` + RU/EN copy in the same change when formulas move.
+6. After overview/KPI/Social method changes, run the metrics review checklist from the skill.
+7. Live URL is `/analytics`. If a deploy “did nothing”, check Cloud Run **traffic → latest revision** before assuming merge/migrate (see `METRICS.md`).
+8. Owner-facing Russian says **посещение**, not **визит**. Internal notes may keep “visit” / visit-day.
