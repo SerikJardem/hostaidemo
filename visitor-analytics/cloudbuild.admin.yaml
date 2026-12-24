@@ -1,0 +1,17 @@
+substitutions:
+  _SHORT_SHA: latest
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - Dockerfile.admin
+      - -t
+      - gcr.io/$PROJECT_ID/hostai-visitor-admin:${_SHORT_SHA}
+      - -t
+      - gcr.io/$PROJECT_ID/hostai-visitor-admin:latest
+      - .
+images:
+  - gcr.io/$PROJECT_ID/hostai-visitor-admin:${_SHORT_SHA}
+  - gcr.io/$PROJECT_ID/hostai-visitor-admin:latest
+timeout: 1200s
