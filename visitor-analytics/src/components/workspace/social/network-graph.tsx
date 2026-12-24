@@ -44,20 +44,13 @@ export function NetworkGraph({ nodes, edges, highlightId, onNodeClick, onEdgeCli
   const [view, setView] = React.useState({ x: 0, y: 0, k: 1 });
   const drag = React.useRef<{ x: number; y: number; vx: number; vy: number } | null>(null);
 
-  const matchWeight = React.useMemo(() => {
-    const w = new Map<string, number>();
-    for (const e of edges) {
-      w.set(e.a, (w.get(e.a) ?? 0) + e.sharedDates);
-      w.set(e.b, (w.get(e.b) ?? 0) + e.sharedDates);
-    }
-    return w;
-  }, [edges]);
-  const maxWeight = Math.max(1, ...matchWeight.values());
+  const degreeOf = React.useMemo(() => new Map(nodes.map((n) => [n.id, n.degree])), [nodes]);
+  const maxDegree = Math.max(1, ...degreeOf.values());
   const maxShared = Math.max(1, ...edges.map((e) => e.sharedDates));
 
   const radiusOf = React.useCallback(
-    (id: string) => 16 + ((matchWeight.get(id) ?? 1) / maxWeight) * 16,
-    [matchWeight, maxWeight],
+    (id: string) => 14 + ((degreeOf.get(id) ?? 1) / maxDegree) * 22,
+    [degreeOf, maxDegree],
   );
 
   const onWheel = (e: React.WheelEvent<SVGSVGElement>) => {

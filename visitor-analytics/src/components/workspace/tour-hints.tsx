@@ -7,6 +7,7 @@ import { useWorkspace } from "@/store/workspace";
 import { useT } from "@/lib/i18n/use-t";
 import { cn } from "@/lib/utils";
 import type { WorkspacePage } from "@/lib/types";
+import { placeTourCard } from "@/lib/tour-place";
 
 const STORAGE_KEY = "hostai-tour-hints-v1";
 
@@ -175,31 +176,9 @@ export function TourHints({ ready }: { ready: boolean }) {
 
   if (!mounted || !ready || !active || !anchor) return null;
 
-  const tipWidth = 280;
-  const gap = 12;
   const vw = typeof window !== "undefined" ? window.innerWidth : 1200;
   const vh = typeof window !== "undefined" ? window.innerHeight : 800;
-
-  let tipTop = anchor.top + anchor.height + gap;
-  let tipLeft = Math.min(Math.max(12, anchor.left), vw - tipWidth - 12);
-  let placement: "below" | "above" | "right" = "below";
-
-  if (tipTop + 160 > vh) {
-    tipTop = Math.max(12, anchor.top - gap - 150);
-    placement = "above";
-  }
-  if (anchor.left + anchor.width + tipWidth + gap < vw && page !== "overview") {
-    // Prefer right of target on wide screens when space allows for side nav
-  }
-  if (anchor.left > vw * 0.55 && tipLeft + tipWidth > anchor.left) {
-    tipLeft = Math.max(12, anchor.left + anchor.width - tipWidth);
-  }
-  // Sidebar on left: place tip to the right of sidebar nav
-  if (active.id === "sections" && anchor.left < 120 && vw >= 768) {
-    tipLeft = Math.min(anchor.left + anchor.width + gap, vw - tipWidth - 12);
-    tipTop = Math.max(72, anchor.top);
-    placement = "right";
-  }
+  const tip = placeTourCard(anchor, vw, vh);
 
   const stepIndex = STEPS.findIndex((s) => s.id === active.id) + 1;
   const stepTotal = STEPS.length;
@@ -225,9 +204,8 @@ export function TourHints({ ready }: { ready: boolean }) {
       <div
         role="dialog"
         aria-labelledby="tour-hint-title"
-        className="fixed z-[90] w-[min(280px,calc(100vw-24px))] rounded-2xl border border-border/80 bg-card p-3.5 shadow-xl shadow-black/10 animate-in fade-in zoom-in-95 duration-200"
-        style={{ top: tipTop, left: tipLeft }}
-        data-placement={placement}
+        className="fixed z-[90] rounded-2xl border border-border/80 bg-card p-3.5 shadow-xl shadow-black/10 animate-in fade-in zoom-in-95 duration-200"
+        style={{ top: tip.top, left: tip.left, width: tip.width }}
       >
         <div className="mb-1.5 flex items-start justify-between gap-2">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">

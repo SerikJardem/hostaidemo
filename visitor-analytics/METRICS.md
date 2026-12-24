@@ -44,6 +44,14 @@ Guest list filters/tags and the Sankey **segment** column use the same visit-day
 
 Re-entries inside the same count day never create or strengthen a pair.
 
+### Arrival companies (Social → Groups)
+
+Separate from recurring pairs. A **company** is at least 3 non-employee guests whose **first arrivals of the same count day** form one cluster that sits entirely inside **one minute** (earliest to latest under 60 seconds). A doorway chain that stretches past one minute is not a company. The same set of people on a later count day is one company with several dates, not a new company.
+
+**Portrait size** is how many distinct other guests this person has arrived with inside that one-minute window, including pairs. Someone who only shows up in a single company is smaller. The largest portrait in a company is the **connector** when their reach is strictly higher than the others. One night is enough to list a company. It does not prove the people know each other.
+
+The Groups list filters by size and opens one company. The graph draws those companies as separate clusters: each guest links to their nearest co-arrivals (k nearest neighbors), the connector links to several people in the company, and clusters are kept apart. The matrix stays the recurring-pair view.
+
 ## Review checklist (every overview / KPI change)
 
 1. Does the **label** match the **formula** in RU and EN copy?

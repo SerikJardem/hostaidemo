@@ -13,6 +13,8 @@ import type {
   SocialResponse,
   SocialNode,
   SocialEdge,
+  ArrivalCompany,
+  CompanyMember,
   SocialPairInsight,
   MatrixCell,
   EdgeStrength,
@@ -150,6 +152,12 @@ export const SOCIAL_RETAIL: SocialPairOptions = {
   coincidenceMinutes: COINCIDENCE_MINUTES,
   minSharedDates: SOCIAL_MIN_SHARED_DATES,
 };
+
+/**
+ * A company is everyone whose first arrival of the count day falls inside this span.
+ * One minute on every venue: a wider window chains a busy entrance into one blob.
+ */
+export const COMPANY_SPAN_MS = 60_000;
 
 /** HoReCa: 2 same-day overlaps with arrivals &lt; 1 minute apart. */
 export const SOCIAL_HORECA: SocialPairOptions = {
@@ -1122,6 +1130,178 @@ function classifyCohort(dates: { aTime: Date }[]): CohortType {
   return "unclassified";
 }
 
+interface DayArrival {
+  guestId: string;
+  time: Date;
+}
+
+/**
+ * Companies of people who arrived together, plus how many distinct people each guest meets.
+ * A company is a connected set of first-of-day arrivals that all sit inside one minute.
+ * A chain that stretches past one minute is not a company. Pairs still count toward reach.
+ */
+export function buildArrivalCompanies(
+  visits: VisitRow[],
+  guests: Map<string, GuestRow>,
+  from: Date,
+  to: Date,
+): ArrivalCompany[] {
+  const byDay = new Map<string, DayArrival[]>();
+  for (const v of visitsAsVisitDays(visits)) {
+    if (v.enteredAt < from || v.enteredAt > to) continue;
+    if (guests.get(v.guestId)?.isEmployee) continue;
+    if (!guests.has(v.guestId)) continue;
+    const day = toDayKey(v.enteredAt);
+    const list = byDay.get(day);
+    const row = { guestId: v.guestId, time: v.enteredAt };
+    if (list) list.push(row);
+    else byDay.set(day, [row]);
+  }
+
+  const visitCounts = visitDayCounts(
+    visits.filter((v) => v.enteredAt >= from && v.enteredAt <= to),
+  );
+
+  const tight: { date: string; ids: string[]; spanMs: number }[] = [];
+  for (const [date, list] of byDay) {
+    list.sort((a, b) => a.time.getTime() - b.time.getTime());
+    tight.push(...tightClusters(list).map((cluster) => ({ date, ...cluster })));
+  }
+
+  const reach = new Map<string, Set<string>>();
+  const touch = (id: string) => {
+    let set = reach.get(id);
+    if (!set) {
+      set = new Set();
+      reach.set(id, set);
+    }
+    return set;
+  };
+  for (const cluster of tight) {
+    if (cluster.ids.length < 2) continue;
+    for (const id of cluster.ids) {
+      const set = touch(id);
+      for (const other of cluster.ids) {
+        if (other !== id) set.add(other);
+      }
+    }
+  }
+
+  const merged = new Map<string, { ids: string[]; dates: string[]; spanMs: number }>();
+  for (const cluster of tight) {
+    if (cluster.ids.length < 3) continue;
+    const key = cluster.ids.join("|");
+    const existing = merged.get(key);
+    if (!existing) {
+      merged.set(key, { ids: cluster.ids, dates: [cluster.date], spanMs: cluster.spanMs });
+    } else {
+      existing.dates.push(cluster.date);
+      existing.spanMs = Math.min(existing.spanMs, cluster.spanMs);
+    }
+  }
+
+  const companyCounts = new Map<string, number>();
+  for (const company of merged.values()) {
+    for (const id of company.ids) companyCounts.set(id, (companyCounts.get(id) ?? 0) + 1);
+  }
+
+  const memberOf = (id: string): CompanyMember => {
+    const g = guests.get(id)!;
+    return {
+      id,
+      refCode: g.refCode,
+      name: g.name,
+      photoUrl: g.photoUrl,
+      visitCount: visitCounts.get(id) ?? 0,
+      reach: reach.get(id)?.size ?? 0,
+      companies: companyCounts.get(id) ?? 0,
+    };
+  };
+
+  const companies: ArrivalCompany[] = [];
+  for (const company of merged.values()) {
+    const members = company.ids.map(memberOf).sort(compareMembers);
+    const top = members[0];
+    const tied = members.filter((m) => m.reach === top.reach).length > 1;
+    companies.push({
+      id: company.ids.join("|"),
+      dates: [...company.dates].sort((a, b) => (a < b ? 1 : a > b ? -1 : 0)),
+      spanSeconds: Math.max(0, Math.round(company.spanMs / 1000)),
+      influencerId: tied ? null : top.id,
+      members,
+    });
+  }
+
+  companies.sort((a, b) => {
+    const byDate = (b.dates[0] ?? "").localeCompare(a.dates[0] ?? "");
+    if (byDate) return byDate;
+    const bySize = b.members.length - a.members.length;
+    if (bySize) return bySize;
+    return (b.members[0]?.reach ?? 0) - (a.members[0]?.reach ?? 0);
+  });
+  return companies;
+}
+
+function compareMembers(a: CompanyMember, b: CompanyMember): number {
+  return (
+    b.reach - a.reach ||
+    b.companies - a.companies ||
+    b.visitCount - a.visitCount ||
+    a.id.localeCompare(b.id)
+  );
+}
+
+/** Connected first-arrivals that sit entirely inside one minute. */
+function tightClusters(list: DayArrival[]): { ids: string[]; spanMs: number }[] {
+  const n = list.length;
+  const parent = Array.from({ length: n }, (_, i) => i);
+  const find = (x: number): number => {
+    let cur = x;
+    while (parent[cur] !== cur) {
+      parent[cur] = parent[parent[cur]];
+      cur = parent[cur];
+    }
+    return cur;
+  };
+  const union = (a: number, b: number) => {
+    const ra = find(a);
+    const rb = find(b);
+    if (ra !== rb) parent[rb] = ra;
+  };
+  for (let i = 0; i < n; i++) {
+    const t0 = list[i].time.getTime();
+    for (let j = i + 1; j < n; j++) {
+      if (list[j].time.getTime() - t0 >= COMPANY_SPAN_MS) break;
+      union(i, j);
+    }
+  }
+  const groups = new Map<number, number[]>();
+  for (let i = 0; i < n; i++) {
+    const root = find(i);
+    const bucket = groups.get(root);
+    if (bucket) bucket.push(i);
+    else groups.set(root, [i]);
+  }
+  const out: { ids: string[]; spanMs: number }[] = [];
+  for (const idxs of groups.values()) {
+    if (idxs.length < 2) continue;
+    let min = Infinity;
+    let max = -Infinity;
+    const ids: string[] = [];
+    for (const i of idxs) {
+      const t = list[i].time.getTime();
+      if (t < min) min = t;
+      if (t > max) max = t;
+      ids.push(list[i].guestId);
+    }
+    const spanMs = max - min;
+    if (spanMs >= COMPANY_SPAN_MS) continue;
+    ids.sort();
+    out.push({ ids, spanMs });
+  }
+  return out;
+}
+
 export function buildSocial(
   visits: VisitRow[],
   guests: Map<string, GuestRow>,
@@ -1274,6 +1454,8 @@ export function buildSocial(
       ? d.social.methodNoteHoreca
       : d.social.methodNote;
 
+  const companies = buildArrivalCompanies(winVisits, guests, from, to);
+
   return {
     range: { from: windowFromISO, to: windowToISO },
     guestCount: visitCountInWindow.size,
@@ -1283,6 +1465,8 @@ export function buildSocial(
     newPatternCount,
     hasGroups,
     groupCount: hasGroups ? groupCount : null,
+    companies,
+    companyCount: companies.length,
     nodes,
     edges,
     matrix,

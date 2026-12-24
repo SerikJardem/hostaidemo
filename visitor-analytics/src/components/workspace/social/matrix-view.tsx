@@ -43,14 +43,14 @@ export function MatrixView({
   return (
     <div className="overflow-auto scroll-thin rounded-lg border border-border/60 bg-[var(--brand-soft)] p-2">
       <div
-        className="grid gap-px"
-        style={{ gridTemplateColumns: `auto repeat(${visible.length}, minmax(34px, 1fr))` }}
+        className="inline-grid gap-px"
+        style={{ gridTemplateColumns: `max-content repeat(${visible.length}, 44px)` }}
       >
         {/* header row */}
         <div />
         {visible.map((n) => (
-          <div key={`h-${n.id}`} className="flex justify-center pb-1" title={`${n.name} · ${n.refCode}`}>
-            <div className="[writing-mode:vertical-rl] rotate-180 truncate text-[10px] text-muted-foreground" style={{ maxWidth: 60 }}>
+          <div key={`h-${n.id}`} className="flex h-28 items-end justify-center pb-1" title={`${n.name} · ${n.refCode}`}>
+            <div className="max-h-24 overflow-hidden text-[10px] leading-tight text-muted-foreground [writing-mode:vertical-rl] rotate-180">
               {n.name}
             </div>
           </div>
@@ -59,7 +59,7 @@ export function MatrixView({
         {visible.map((rowGuest) => (
           <React.Fragment key={`r-${rowGuest.id}`}>
             <div className="flex items-center justify-end gap-1.5 pr-1.5" title={`${rowGuest.name} · ${rowGuest.refCode}`}>
-              <span className="truncate text-[10px] text-muted-foreground" style={{ maxWidth: 70 }}>
+              <span className="max-w-[148px] truncate text-[11px] text-muted-foreground">
                 {rowGuest.name}
               </span>
               <span
@@ -71,11 +71,11 @@ export function MatrixView({
             </div>
             {visible.map((colGuest) => {
               if (rowGuest.id === colGuest.id) {
-                return <div key={`${rowGuest.id}-${colGuest.id}`} className="aspect-square rounded-[3px] bg-muted/30" />;
+                return <div key={`${rowGuest.id}-${colGuest.id}`} className="h-11 w-11 rounded-[3px] bg-muted/30" />;
               }
               const c = cellMap.get(key(rowGuest.id, colGuest.id));
               if (!c) {
-                return <div key={`${rowGuest.id}-${colGuest.id}`} className="aspect-square rounded-[3px] bg-transparent" />;
+                return <div key={`${rowGuest.id}-${colGuest.id}`} className="h-11 w-11 rounded-[3px] bg-transparent" />;
               }
               const intensity = Math.min(1, c.sharedDates / maxShared);
               const bg =
@@ -88,7 +88,7 @@ export function MatrixView({
                   onClick={() => onCellClick(rowGuest.id, colGuest.id)}
                   title={`${c.sharedDates} ${t("social.matrix.matches")}`}
                   className={cn(
-                    "aspect-square rounded-[3px] transition hover:ring-2 hover:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "h-11 w-11 rounded-[3px] transition hover:ring-2 hover:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   )}
                   style={{ backgroundColor: bg }}
                   aria-label={`${rowGuest.name} · ${colGuest.name} · ${c.sharedDates} ${t("social.matrix.matches")}`}

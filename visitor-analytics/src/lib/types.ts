@@ -42,7 +42,7 @@ export interface FloorResponse {
   pairs: { total: number; offset: number; limit: number; items: FloorPair[] };
 }
 
-export type SocialView = "graph" | "matrix";
+export type SocialView = "groups" | "graph" | "matrix";
 
 export type Locale = "ru" | "en";
 
@@ -388,6 +388,35 @@ export interface MatrixCell {
   strength: EdgeStrength;
 }
 
+/** One person inside an arrival company. `reach` is how many distinct other guests they have arrived with. */
+export interface CompanyMember {
+  id: string;
+  refCode: string;
+  name: string;
+  photoUrl: string | null;
+  visitCount: number;
+  /** Distinct other visitors this person arrived with, including pairs. */
+  reach: number;
+  /** Companies of 3+ this person appears in. */
+  companies: number;
+}
+
+/**
+ * Guests whose first arrivals of one count day all fall inside one minute.
+ * The same set on later count days is one company with several dates.
+ */
+export interface ArrivalCompany {
+  id: string;
+  /** Count days, newest first. */
+  dates: string[];
+  /** Seconds between the earliest and latest first arrival on the tightest night. */
+  spanSeconds: number;
+  /** Member with the greatest reach. Empty when everyone in the company ties. */
+  influencerId: string | null;
+  /** Sorted by reach, then companies, then visits. */
+  members: CompanyMember[];
+}
+
 export interface SocialResponse {
   range: ApiDateWindow;
   guestCount: number;
@@ -397,6 +426,9 @@ export interface SocialResponse {
   newPatternCount: number | null;
   hasGroups: boolean;
   groupCount: number | null;
+  /** Arrival companies of 3+ (one-minute first arrivals). Separate from recurring pairs. */
+  companies: ArrivalCompany[];
+  companyCount: number;
   nodes: SocialNode[];
   edges: SocialEdge[];
   matrix: MatrixCell[];

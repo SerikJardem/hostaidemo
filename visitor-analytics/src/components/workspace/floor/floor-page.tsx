@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { enUS, ru } from "date-fns/locale";
-import { Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { BASE_PATH } from "@/lib/config";
-import { fetchFloor, lookupFloorGuest, qk, resolveFloorPair } from "@/lib/api";
+import { deleteFloorPairSide, fetchFloor, lookupFloorGuest, qk, resolveFloorPair } from "@/lib/api";
 import { useI18n } from "@/lib/i18n/store";
 import { useT } from "@/lib/i18n/use-t";
 import { useWorkspace } from "@/store/workspace";
@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { StateView } from "../shared";
 
 const SECTIONS: FloorSection[] = ["arrivals", "team", "alike", "find"];
+const PAIR_PAGE = 8;
 
 const OUTCOME_KEY: Record<FloorOutcome, string> = {
   known: "floor.known",
@@ -95,6 +96,42 @@ function outcomeClass(outcome: FloorOutcome): string {
   return "bg-muted text-muted-foreground";
 }
 
+function PairPager({
+  total,
+  offset,
+  shown,
+  pending,
+  onPrev,
+  onNext,
+}: {
+  total: number;
+  offset: number;
+  shown: number;
+  pending: boolean;
+  onPrev: () => void;
+  onNext: () => void;
+}) {
+  const { t } = useT();
+  if (total <= PAIR_PAGE && offset <= 0) return null;
+  const from = shown === 0 ? 0 : offset + 1;
+  const to = offset + shown;
+  return (
+    <nav aria-label={t("floor.pages")} className="flex flex-wrap items-center justify-center gap-2">
+      <Button type="button" size="sm" variant="outline" disabled={offset <= 0 || pending} onClick={onPrev}>
+        <ChevronLeft className="size-4" />
+        {t("floor.prev")}
+      </Button>
+      <span className="text-xs text-muted-foreground tabular-nums">
+        {t("floor.pageRange", { from, to, total })}
+      </span>
+      <Button type="button" size="sm" variant="outline" disabled={pending || offset + shown >= total} onClick={onNext}>
+        {t("floor.next")}
+        <ChevronRight className="size-4" />
+      </Button>
+    </nav>
+  );
+}
+
 export function FloorPage() {
   const { t } = useT();
   const locale = useI18n((s) => s.locale);
@@ -102,15 +139,32 @@ export function FloorPage() {
   const [section, setSection] = React.useState<FloorSection>("arrivals");
   const [query, setQuery] = React.useState("");
   const [submitted, setSubmitted] = React.useState("");
-  const [confirmId, setConfirmId] = React.useState<string | null>(null);
-  const [notice, setNotice] = React.useState("");
+  const [confirm, setConfirm] = React.useState<
+    { pairId: string; kind: "same" } | { pairId: string; kind: "delete"; side: "a" | "b" } | null
+  >(null);
+  const [notice, setNotice] = React.useState<{ text: string; ok: boolean } | null>(null);
+  const [pairOffset, setPairOffset] = React.useState(0);
+  const [offsetVenue, setOffsetVenue] = React.useState(venueId);
+  if (venueId !== offsetVenue) {
+    setOffsetVenue(venueId);
+    setPairOffset(0);
+  }
   const qc = useQueryClient();
 
   const floor = useQuery({
-    queryKey: venueId ? qk.floor(venueId) : ["floor", "empty"],
-    queryFn: () => fetchFloor(venueId!),
+    queryKey: venueId ? qk.floor(venueId, pairOffset) : ["floor", "empty"],
+    queryFn: () => fetchFloor(venueId!, pairOffset),
     enabled: !!venueId,
+    placeholderData: keepPreviousData,
   });
+
+  React.useEffect(() => {
+    const pairs = floor.data?.pairs;
+    if (!pairs || floor.isFetching || floor.isPlaceholderData) return;
+    if (pairs.items.length === 0 && pairs.offset > 0) {
+      setPairOffset(Math.max(0, pairs.offset - PAIR_PAGE));
+    }
+  }, [floor.data, floor.isFetching, floor.isPlaceholderData]);
 
   const found = useQuery({
     queryKey: ["floor-lookup", venueId, submitted],
@@ -122,10 +176,21 @@ export function FloorPage() {
     mutationFn: ({ pairId, same }: { pairId: string; same: boolean }) =>
       resolveFloorPair(venueId!, pairId, same),
     onSuccess: async (_data, vars) => {
-      setConfirmId(null);
-      setNotice(vars.same ? t("floor.savedSame") : t("floor.savedDifferent"));
-      if (venueId) await qc.invalidateQueries({ queryKey: qk.floor(venueId) });
+      setConfirm(null);
+      setNotice({ text: vars.same ? t("floor.savedSame") : t("floor.savedDifferent"), ok: true });
+      if (venueId) await qc.invalidateQueries({ queryKey: ["floor", venueId] });
     },
+  });
+
+  const removeSide = useMutation({
+    mutationFn: ({ pairId, side }: { pairId: string; side: "a" | "b" }) =>
+      deleteFloorPairSide(venueId!, pairId, side),
+    onSuccess: async () => {
+      setConfirm(null);
+      setNotice({ text: t("floor.deleted"), ok: true });
+      if (venueId) await qc.invalidateQueries({ queryKey: ["floor", venueId] });
+    },
+    onError: () => setNotice({ text: t("floor.deleteFailed"), ok: false }),
   });
 
   const when = (ts: number | null) => {
@@ -228,7 +293,9 @@ export function FloorPage() {
 
           {section === "alike" ? (
             <div className="space-y-3">
-              {notice ? <p className="text-sm text-[var(--good)]">{notice}</p> : null}
+              {notice ? (
+                <p className={cn("text-sm", notice.ok ? "text-[var(--good)]" : "text-destructive")}>{notice.text}</p>
+              ) : null}
               {floor.data.pairs.items.length === 0 ? (
                 <StateView kind="empty" message={t("floor.emptyAlike")} />
               ) : (
@@ -236,26 +303,38 @@ export function FloorPage() {
                   {floor.data.pairs.items.map((pair) => {
                     const left = personName(pair.user_a, t("floor.unnamed"));
                     const right = personName(pair.user_b, t("floor.unnamed"));
-                    const confirming = confirmId === pair.pair_id;
+                    const open = confirm?.pairId === pair.pair_id ? confirm : null;
+                    const deleting = open?.kind === "delete" ? open : null;
+                    const deletePerson = deleting?.side === "b" ? pair.user_b : pair.user_a;
                     return (
                       <li key={pair.pair_id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-sm">
                         <p className="mb-3 text-sm font-medium">{t("floor.question")}</p>
                         <div className="grid grid-cols-2 gap-3">
-                          {[pair.user_a, pair.user_b].map((person) => {
+                          {([["a", pair.user_a], ["b", pair.user_b]] as const).map(([side, person]) => {
                             const name = personName(person, t("floor.unnamed"));
                             return (
-                              <div key={person.user_id} className="min-w-0">
+                              <div key={`${pair.pair_id}-${side}`} className="min-w-0">
                                 <FloorImage
                                   src={photoSrc(venueId || "", person)}
                                   alt={name}
                                   className="aspect-square w-full rounded-xl"
                                 />
                                 <div className="mt-2 truncate text-sm font-medium">{name}</div>
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  variant="outline"
+                                  className="mt-2 text-destructive"
+                                  disabled={removeSide.isPending}
+                                  onClick={() => setConfirm({ pairId: pair.pair_id, kind: "delete", side })}
+                                >
+                                  {side === "a" ? t("floor.deleteA") : t("floor.deleteB")}
+                                </Button>
                               </div>
                             );
                           })}
                         </div>
-                        {confirming ? (
+                        {open?.kind === "same" ? (
                           <div className="mt-4 space-y-2">
                             <p className="text-xs text-muted-foreground">{t("floor.confirmHint")}</p>
                             <div className="flex flex-wrap gap-2">
@@ -267,7 +346,26 @@ export function FloorPage() {
                               >
                                 {t("floor.confirm")}
                               </Button>
-                              <Button type="button" variant="outline" onClick={() => setConfirmId(null)}>
+                              <Button type="button" variant="outline" onClick={() => setConfirm(null)}>
+                                {t("floor.cancel")}
+                              </Button>
+                            </div>
+                          </div>
+                        ) : deleting ? (
+                          <div className="mt-4 space-y-2">
+                            <p className="text-xs text-muted-foreground">
+                              {deletePerson.role === "employee" ? t("floor.deleteStaffHint") : t("floor.deleteHint")}
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                              <Button
+                                type="button"
+                                variant="destructive"
+                                disabled={removeSide.isPending}
+                                onClick={() => removeSide.mutate({ pairId: pair.pair_id, side: deleting.side })}
+                              >
+                                {t("floor.deleteConfirm")}
+                              </Button>
+                              <Button type="button" variant="outline" onClick={() => setConfirm(null)}>
                                 {t("floor.cancel")}
                               </Button>
                             </div>
@@ -277,7 +375,7 @@ export function FloorPage() {
                             <Button
                               type="button"
                               className="bg-[var(--brand)] text-[var(--brand-foreground)] hover:bg-[var(--brand)]/90"
-                              onClick={() => setConfirmId(pair.pair_id)}
+                              onClick={() => setConfirm({ pairId: pair.pair_id, kind: "same" })}
                             >
                               {t("floor.same")}
                             </Button>
@@ -297,11 +395,14 @@ export function FloorPage() {
                   })}
                 </ul>
               )}
-              {floor.data.pairs.total > floor.data.pairs.items.length ? (
-                <p className="text-xs text-muted-foreground">
-                  {floor.data.pairs.items.length} / {floor.data.pairs.total}
-                </p>
-              ) : null}
+              <PairPager
+                total={floor.data.pairs.total}
+                offset={floor.data.pairs.offset}
+                shown={floor.data.pairs.items.length}
+                pending={floor.isFetching}
+                onPrev={() => setPairOffset((current) => Math.max(0, current - PAIR_PAGE))}
+                onNext={() => setPairOffset((current) => current + PAIR_PAGE)}
+              />
             </div>
           ) : null}
 

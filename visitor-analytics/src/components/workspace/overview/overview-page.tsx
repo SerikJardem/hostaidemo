@@ -105,6 +105,10 @@ export function OverviewPage() {
   if (isLoading || !data) {
     return (
       <div className="space-y-3">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight">{t("overview.title")}</h1>
+          <p className="mt-0.5 text-sm text-muted-foreground">{t("overview.subtitle")}</p>
+        </div>
         <DashboardLoading
           title={t("misc.loadingOverview")}
           hint={t("misc.loadingOverviewHint")}
@@ -136,6 +140,10 @@ export function OverviewPage() {
 
   return (
     <div className="space-y-3">
+      <div>
+        <h1 className="text-xl font-semibold tracking-tight">{t("overview.title")}</h1>
+        <p className="mt-0.5 text-sm text-muted-foreground">{t("overview.subtitle")}</p>
+      </div>
       {data.emptyReason === "unmapped" ? (
         <div className="flex items-center gap-2 rounded-lg border border-[var(--warn)]/30 bg-[var(--warn)]/10 px-3 py-2 text-xs text-foreground/80">
           <Info className="size-3.5 text-[var(--warn)]" />

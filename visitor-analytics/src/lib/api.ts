@@ -154,8 +154,8 @@ export async function fetchPairInsight(
   return getJson<SocialPairInsight>(`/api/social/pair?${q}`);
 }
 
-export async function fetchFloor(venueId: string): Promise<FloorResponse> {
-  const q = new URLSearchParams({ venueId });
+export async function fetchFloor(venueId: string, offset = 0): Promise<FloorResponse> {
+  const q = new URLSearchParams({ venueId, offset: String(Math.max(0, offset)) });
   return getJson<FloorResponse>(`/api/floor?${q}`);
 }
 
@@ -163,6 +163,20 @@ export async function lookupFloorGuest(venueId: string, query: string): Promise<
   const q = new URLSearchParams({ venueId, q: query });
   const res = await getJson<{ person: FloorPerson | null }>(`/api/floor/lookup?${q}`);
   return res.person;
+}
+
+export async function deleteFloorPairSide(
+  venueId: string,
+  pairId: string,
+  side: "a" | "b",
+): Promise<void> {
+  const q = new URLSearchParams({ venueId });
+  const res = await fetch(apiUrl(`/api/floor/pairs/${encodeURIComponent(pairId)}/delete?${q}`), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ side }),
+  });
+  if (!res.ok) throw new Error("delete failed");
 }
 
 export async function resolveFloorPair(venueId: string, pairId: string, same: boolean): Promise<void> {
@@ -213,7 +227,7 @@ export const qk = {
     ["guestMap", venueId, from, to, locale] as const,
   social: (venueId: string, from: string, to: string, locale: string) =>
     ["social", venueId, from, to, locale] as const,
-  floor: (venueId: string) => ["floor", venueId] as const,
+  floor: (venueId: string, offset = 0) => ["floor", venueId, offset] as const,
   pair: (venueId: string, from: string, to: string, a: string, b: string, locale: string) =>
     ["pair", venueId, from, to, a, b, locale] as const,
 };

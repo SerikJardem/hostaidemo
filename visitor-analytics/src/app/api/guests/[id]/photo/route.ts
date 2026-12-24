@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server";
 import { requireOwnerVenue } from "@/lib/auth-guard";
 import { IS_LIVE } from "@/lib/config";
+import { demoGuestImageResponse } from "@/lib/demo-photo";
 import { fetchVisionFace } from "@/lib/vision";
-import { db } from "@/lib/db";
-import { readFile } from "fs/promises";
-import path from "path";
 
 export const dynamic = "force-dynamic";
 
@@ -26,20 +24,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     });
   }
 
-  const guest = await db.guest.findUnique({ where: { id } });
-  if (!guest || guest.venueId !== venueId || !guest.photoUrl) {
-    return new NextResponse(null, { status: 404 });
-  }
-  if (guest.photoUrl.startsWith("http")) {
-    return NextResponse.redirect(guest.photoUrl);
-  }
-  const rel = guest.photoUrl.replace(/^\//, "");
-  try {
-    const file = await readFile(path.join(process.cwd(), "public", rel));
-    return new NextResponse(file, {
-      headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=3600" },
-    });
-  } catch {
-    return new NextResponse(null, { status: 404 });
-  }
+  const image = await demoGuestImageResponse(venueId, id);
+  return image ?? new NextResponse(null, { status: 404 });
 }

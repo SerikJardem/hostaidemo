@@ -21,10 +21,10 @@ export function SocialSummary({ data }: { data: SocialResponse }) {
           value={data.pairCount}
           sub={t("social.summary.recurringPairsSub", { strong: data.strongPairCount, prelim: data.preliminaryPairCount })}
         />
-        {data.hasGroups ? (
+        {data.companyCount > 0 ? (
           <KpiCard
             label={t("social.summary.groups")}
-            value={data.groupCount ?? 0}
+            value={data.companyCount}
             sub={t("social.summary.groupsSub")}
           />
         ) : (

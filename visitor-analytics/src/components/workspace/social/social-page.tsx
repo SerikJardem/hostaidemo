@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
-import { Search, Share2, Grid3x3 } from "lucide-react";
+import { Search, Share2, Grid3x3, Users } from "lucide-react";
 import { useResolvedRange } from "@/lib/use-range";
 import { fetchSocial, qk } from "@/lib/api";
 import { useWorkspace } from "@/store/workspace";
@@ -15,6 +15,8 @@ import { CohortSummaryCard } from "./cohort-summary";
 import { NetworkGraph } from "./network-graph";
 import { MatrixView } from "./matrix-view";
 import { PairsList } from "./pairs-list";
+import { GroupsBoard } from "./groups-board";
+import { ClusterGraph } from "./cluster-graph";
 import type { SocialView } from "@/lib/types";
 import { useT } from "@/lib/i18n/use-t";
 import { useI18n } from "@/lib/i18n/store";
@@ -90,6 +92,12 @@ export function SocialPage() {
               className="rounded-lg border border-border/70 bg-background p-0.5"
             >
               <ToggleGroupItem
+                value="groups"
+                className="gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium data-[state=on]:bg-[var(--brand)] data-[state=on]:text-[var(--brand-foreground)]"
+              >
+                <Users className="size-3.5" /> {t("social.controls.groups")}
+              </ToggleGroupItem>
+              <ToggleGroupItem
                 value="graph"
                 className="gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium data-[state=on]:bg-[var(--brand)] data-[state=on]:text-[var(--brand-foreground)]"
               >
@@ -116,7 +124,17 @@ export function SocialPage() {
             </div>
           </div>
 
-          {data.edges.length === 0 ? (
+          {socialView === "groups" ? (
+            <GroupsBoard companies={data.companies ?? []} search={search} onGuest={(id) => openGuest(id)} />
+          ) : socialView === "graph" && (data.companies?.length ?? 0) > 0 ? (
+            <Card className="p-2">
+              <ClusterGraph
+                companies={data.companies}
+                search={search}
+                onNodeClick={(id) => openGuest(id)}
+              />
+            </Card>
+          ) : data.edges.length === 0 ? (
             <Card className="p-0">
               <StateView
                 kind="empty"
@@ -147,11 +165,13 @@ export function SocialPage() {
             </Card>
           )}
 
-          {data.edges.length > 0 ? (
+          {socialView === "matrix" && data.edges.length > 0 ? (
             <PairsList nodes={data.nodes} edges={data.edges} onPairClick={(a, b) => openPair(a, b)} />
           ) : null}
 
-          <SocialLegend />
+          {socialView === "matrix" || (socialView === "graph" && (data.companies?.length ?? 0) === 0) ? (
+            <SocialLegend />
+          ) : null}
         </>
       )}
     </div>

@@ -46,6 +46,7 @@ For the same venue + date range:
 
 - Retail: ≤30 min, ≥3 shared count days, first visit of the count day, baseline on
 - HoReCa: **&lt;1 min**, ≥2 shared count days, first visit of the count day, baseline off
+- **Groups** (separate): companies of ≥3 whose first arrivals of one count day sit inside one minute. Portrait size = distinct people they arrive with. The largest face in a company is the connector. The graph draws each company as its own cluster: k nearest co-arrivals, the connector linked to several people, clusters kept apart. One night is enough. Do not treat this as the recurring-pair graph.
 
 ## Deploy / “no change after refresh”
 
@@ -62,7 +63,7 @@ Run this whenever changing Overview chart UI or copy:
 1. **No “computer vision” / CV marketing copy** in owner-facing RU/EN strings (subtitles, footers, tooltips). Internal code comments may still say CV.
 2. **Legend / pills must not crop** counts or percentages — use `ChartLegendPill` (wrap + popover), never fixed-width chips that clip 4–5 digit numbers.
 3. **Color roles** from `src/lib/overview-colors.ts`:
-   - Loyalty / frequency: 1 → neutral gray, 2–3 → brand amber, 4+ → green (`--good`). Pair-graph rings use the same three colors. Avatar size grows with the number of shared matches.
+   - Loyalty / frequency: 1 → neutral gray, 2–3 → brand amber, 4+ → green (`--good`). Pair-graph rings use the same three colors. Avatar size grows with how many distinct people someone arrives with; the largest face in a company is the connector.
    - Gender uses a separate demographic palette (male/female/unknown) — do not reuse loyalty orange for “majority”
    - Age bars → info (single series)
 4. **Agent**: `hostai-dashboard-metrics` owns definitions + this UI checklist; design polish still follows product designer direction.

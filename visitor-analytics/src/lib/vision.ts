@@ -182,12 +182,20 @@ export interface VisionFloor {
   };
 }
 
-export async function fetchVisionFloor(venueId: string): Promise<VisionFloor | null> {
+export async function fetchVisionFloor(
+  venueId: string,
+  page?: { limit?: number; offset?: number },
+): Promise<VisionFloor | null> {
   if (!VISION_BASE_URL) return null;
-  const res = await fetch(`${VISION_BASE_URL}/v1/analytics/venues/${encodeURIComponent(venueId)}/floor`, {
-    headers: headers(),
-    cache: "no-store",
-  });
+  const query = new URLSearchParams();
+  if (page?.limit) query.set("limit", String(page.limit));
+  if (page?.offset) query.set("offset", String(page.offset));
+  const qs = query.toString();
+  const suffix = qs ? `?${qs}` : "";
+  const res = await fetch(
+    `${VISION_BASE_URL}/v1/analytics/venues/${encodeURIComponent(venueId)}/floor${suffix}`,
+    { headers: headers(), cache: "no-store" },
+  );
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`vision floor failed (${res.status})`);
   return (await res.json()) as VisionFloor;
@@ -241,6 +249,25 @@ export async function resolveVisionPair(
     },
   );
   if (!res.ok) throw new Error(`vision resolve failed (${res.status})`);
+}
+
+export async function deleteVisionPairSide(
+  venueId: string,
+  pairId: string,
+  side: "a" | "b",
+  actor: string,
+): Promise<void> {
+  if (!VISION_BASE_URL) throw new Error("vision is not configured");
+  const res = await fetch(
+    `${VISION_BASE_URL}/v1/analytics/venues/${encodeURIComponent(venueId)}/review-pairs/${encodeURIComponent(pairId)}/delete`,
+    {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json", ...(DASHBOARD_API_KEY ? { "X-Dashboard-Key": DASHBOARD_API_KEY } : {}) },
+      body: JSON.stringify({ side, actor }),
+      cache: "no-store",
+    },
+  );
+  if (!res.ok) throw new Error(`vision delete failed (${res.status})`);
 }
 
 export async function fetchVisionFace(
